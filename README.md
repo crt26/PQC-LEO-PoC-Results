@@ -86,6 +86,6 @@ The following documents provide additional details that may be useful when revie
 
 | Document | Description |
 | --------- | ------------ |
-| [**Top Performers Selection Criteria**](docs/top_performers_criteria.md) | Explains the ranking criteria used to identify the top-performing algorithms displayed in the paper. |
-| [**Evaluated Algorithms**](docs/evaluated_algorithms.md) | Lists all algorithms evaluated as part of the Proof of Concept demonstration. |
-| [**Performance Metrics Guide**](docs/performance_metrics_guide.md) | Describes the collected performance data and its organisation within the `Framework_Results_CSVs` directory. |
+| [**Top Performers Selection Criteria**](Docs/top_performers_criteria.md) | Explains the ranking criteria used to identify the top-performing algorithms displayed in the paper. |
+| [**Evaluated Algorithms**](Docs/evaluated_algorithms.md) | Lists all algorithms evaluated as part of the Proof of Concept demonstration. |
+| [**Performance Metrics Guide**](Docs/performance_metrics_guide.md) | Describes the collected performance data and its organisation within the `Framework_Results_CSVs` directory. |
