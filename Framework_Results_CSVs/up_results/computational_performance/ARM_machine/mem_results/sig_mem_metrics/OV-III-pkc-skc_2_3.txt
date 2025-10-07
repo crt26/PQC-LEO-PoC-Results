@@ -1,0 +1,806 @@
+--------------------------------------------------------------------------------
+Command:            /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem OV-III-pkc-skc 2
+Massif arguments:   --stacks=yes --massif-out-file=/home/cluserp2/pqc-evaluation-tools/tmp/mem_test_tmp/massif.out
+ms_print arguments: /home/cluserp2/pqc-evaluation-tools/tmp/mem_test_tmp/massif.out
+--------------------------------------------------------------------------------
+
+
+    MB
+1.795^                                                                  ::    
+     |              :@#:::::::::::::::::::::::::::::::::::::::::::::::::: ::: 
+     |         @@::::@#                                                 : : : 
+     |    @::@:@@::::@#                                                 : : : 
+     | :::@::@:@@::::@#                                                 : : : 
+     | :::@::@:@@::::@#                                                 : : : 
+     | :::@::@:@@::::@#                                                 : : : 
+     | :::@::@:@@::::@#                                                 : : : 
+     | :::@::@:@@::::@#                                                 : : : 
+     | :::@::@:@@::::@#                                                 : : : 
+     | :::@::@:@@::::@#                                                 : : : 
+     | :::@::@:@@::::@#                                                 : : : 
+     | :::@::@:@@::::@#                                                 : : : 
+     | :::@::@:@@::::@#                                                 : : : 
+     | :::@::@:@@::::@#                                                 : : : 
+     | :::@::@:@@::::@#                                                 : : : 
+     | :::@::@:@@::::@#                                                 : : : 
+     | :::@::@:@@::::@#                                                 : : : 
+     | :::@::@:@@::::@#                                                 : : :@
+     | :::@::@:@@::::@#                                                 : : :@
+   0 +----------------------------------------------------------------------->Mi
+     0                                                                   23.81
+
+Number of snapshots: 71
+ Detailed snapshots: [14, 22, 30, 34, 48, 52, 55 (peak), 65]
+
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+  0              0                0                0             0            0
+  1         88,839            1,440                0             0        1,440
+  2        263,419            1,680                0             0        1,680
+  3        348,732        1,419,216        1,416,564           108        2,544
+  4        453,846        1,559,104        1,554,389         2,715        2,000
+  5        567,736        1,566,440        1,559,213         5,419        1,808
+  6        703,742        1,575,056        1,564,322         8,734        2,000
+  7        801,662        1,579,264        1,567,167         9,473        2,624
+  8        952,545        1,584,128        1,571,043        10,461        2,624
+  9      1,078,189        1,586,832        1,573,709        11,155        1,968
+ 10      1,147,605        1,589,968        1,575,715        11,629        2,624
+ 11      1,286,500        1,593,264        1,578,995        12,461        1,808
+ 12      1,425,969        1,598,912        1,582,864        13,424        2,624
+ 13      1,527,168        1,600,816        1,584,379        13,813        2,624
+ 14      1,650,365        1,602,128        1,585,721        14,183        2,224
+98.98% (1,585,721B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->90.62% (1,451,841B) 0x4AB539F: CRYPTO_malloc (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| ->76.49% (1,225,440B) 0x4205C7: pqov_uov_III_pkc_skc_neon_ov_expand_and_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | ->76.49% (1,225,440B) 0x10FA67: OQS_SIG_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |   ->76.49% (1,225,440B) 0x10E107: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |     
+| ->11.81% (189,232B) 0x10E023: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | 
+| ->02.32% (37,169B) in 13 places, all below massif's threshold (1.00%)
+|   
+->08.18% (131,072B) 0x4AB559F: CRYPTO_aligned_alloc (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| ->08.18% (131,072B) 0x4AA447B: ossl_ht_new (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|   ->08.18% (131,072B) 0x4AB2393: ossl_namemap_new (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|     ->08.18% (131,072B) 0x4AB23DF: ossl_stored_namemap_new (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|       ->08.18% (131,072B) 0x4AB05A7: default_context_do_init_ossl_ (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|         ->08.18% (131,072B) 0x4ED3E57: __pthread_once_slow (pthread_once.c:116)
+|           ->08.18% (131,072B) 0x4AC98AB: CRYPTO_THREAD_run_once (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|             ->08.18% (131,072B) 0x4AB0A9F: ossl_lib_ctx_get_concrete (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|               ->08.18% (131,072B) 0x4AB0DA3: ossl_lib_ctx_get_data (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|                 ->08.18% (131,072B) 0x4A8577F: evp_generic_fetch (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|                   ->08.18% (131,072B) 0x29EDB3: fetch_ossl_objects (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|                     ->08.18% (131,072B) 0x4ED3E57: __pthread_once_slow (pthread_once.c:116)
+|                       ->08.18% (131,072B) 0x29F177: oqs_aes_128_ctr (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|                         ->08.18% (131,072B) 0x42DD7F: AES128_CTR_inc_stream_iv (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|                           ->08.18% (131,072B) 0x423DF7: pqov_uov_III_pkc_skc_neon_prng_gen_publicinputs (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|                             ->08.18% (131,072B) 0x420807: pqov_uov_III_pkc_skc_neon_expand_pk (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|                               ->08.18% (131,072B) 0x4205D7: pqov_uov_III_pkc_skc_neon_ov_expand_and_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|                                 ->08.18% (131,072B) 0x10FA67: OQS_SIG_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|                                   ->08.18% (131,072B) 0x10E107: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|                                     
+->00.18% (2,808B) in 1+ places, all below ms_print's threshold (01.00%)
+
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 15      1,808,806        1,605,232        1,588,487        14,937        1,808
+ 16      1,949,885        1,608,768        1,590,639        15,505        2,624
+ 17      2,055,529        1,611,120        1,592,632        16,024        2,464
+ 18      2,196,847        1,613,872        1,595,293        16,611        1,968
+ 19      2,285,201        1,614,992        1,596,053        16,827        2,112
+ 20      2,393,082        1,616,304        1,597,082        17,110        2,112
+ 21      2,459,809        1,617,296        1,597,874        17,310        2,112
+ 22      2,585,232        1,620,576        1,600,635        18,069        1,872
+98.77% (1,600,635B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->90.47% (1,466,211B) 0x4AB539F: CRYPTO_malloc (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| ->75.62% (1,225,440B) 0x4205C7: pqov_uov_III_pkc_skc_neon_ov_expand_and_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | ->75.62% (1,225,440B) 0x10FA67: OQS_SIG_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |   ->75.62% (1,225,440B) 0x10E107: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |     
+| ->11.68% (189,232B) 0x10E023: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | 
+| ->01.67% (26,995B) in 12 places, all below massif's threshold (1.00%)
+| | 
+| ->01.51% (24,544B) 0x4AA4947: ossl_ht_insert (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|   ->01.51% (24,544B) 0x4AB1AE7: namemap_add_name (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|     ->01.51% (24,544B) 0x4AB1FAF: ossl_namemap_add_name (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|       ->01.51% (24,544B) in 11 places, all below massif's threshold (1.00%)
+|         
+->08.09% (131,072B) 0x4AB559F: CRYPTO_aligned_alloc (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| ->08.09% (131,072B) 0x4AA447B: ossl_ht_new (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|   ->08.09% (131,072B) 0x4AB2393: ossl_namemap_new (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|     ->08.09% (131,072B) 0x4AB23DF: ossl_stored_namemap_new (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|       ->08.09% (131,072B) 0x4AB05A7: default_context_do_init_ossl_ (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|         ->08.09% (131,072B) 0x4ED3E57: __pthread_once_slow (pthread_once.c:116)
+|           ->08.09% (131,072B) 0x4AC98AB: CRYPTO_THREAD_run_once (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|             ->08.09% (131,072B) 0x4AB0A9F: ossl_lib_ctx_get_concrete (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|               ->08.09% (131,072B) 0x4AB0DA3: ossl_lib_ctx_get_data (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|                 ->08.09% (131,072B) 0x4A8577F: evp_generic_fetch (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|                   ->08.09% (131,072B) 0x29EDB3: fetch_ossl_objects (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|                     ->08.09% (131,072B) 0x4ED3E57: __pthread_once_slow (pthread_once.c:116)
+|                       ->08.09% (131,072B) 0x29F177: oqs_aes_128_ctr (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|                         ->08.09% (131,072B) 0x42DD7F: AES128_CTR_inc_stream_iv (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|                           ->08.09% (131,072B) 0x423DF7: pqov_uov_III_pkc_skc_neon_prng_gen_publicinputs (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|                             ->08.09% (131,072B) 0x420807: pqov_uov_III_pkc_skc_neon_expand_pk (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|                               ->08.09% (131,072B) 0x4205D7: pqov_uov_III_pkc_skc_neon_ov_expand_and_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|                                 ->08.09% (131,072B) 0x10FA67: OQS_SIG_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|                                   ->08.09% (131,072B) 0x10E107: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|                                     
+->00.21% (3,352B) in 1+ places, all below ms_print's threshold (01.00%)
+
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 23      2,679,331        1,629,584        1,606,898        20,046        2,640
+ 24      2,806,008        1,642,096        1,615,010        24,430        2,656
+ 25      2,868,553        1,648,336        1,618,754        26,926        2,656
+ 26      2,965,275        1,659,608        1,626,346        30,622        2,640
+ 27      3,027,812        1,665,328        1,629,778        32,910        2,640
+ 28      3,150,008        1,677,616        1,638,818        36,206        2,592
+ 29      3,267,811        1,688,168        1,645,082        40,382        2,704
+ 30      3,341,068        1,701,840        1,655,232        43,424        3,184
+97.26% (1,655,232B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->88.61% (1,508,048B) 0x4AB539F: CRYPTO_malloc (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| ->72.01% (1,225,440B) 0x4205C7: pqov_uov_III_pkc_skc_neon_ov_expand_and_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | ->72.01% (1,225,440B) 0x10FA67: OQS_SIG_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |   ->72.01% (1,225,440B) 0x10E107: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |     
+| ->11.12% (189,232B) 0x10E023: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | 
+| ->02.48% (42,192B) 0x4AAF4AF: OPENSSL_LH_insert (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | ->02.02% (34,416B) 0x4A61EC3: ERR_load_strings_const (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | ->02.02% (34,416B) in 33 places, all below massif's threshold (1.00%)
+| | |   
+| | ->00.46% (7,776B) in 1+ places, all below ms_print's threshold (01.00%)
+| | 
+| ->01.57% (26,728B) 0x4AA4947: ossl_ht_insert (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | ->01.57% (26,728B) 0x4AB1AE7: namemap_add_name (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |   ->01.57% (26,728B) 0x4AB1FAF: ossl_namemap_add_name (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |     ->01.57% (26,728B) in 12 places, all below massif's threshold (1.00%)
+| |       
+| ->01.44% (24,456B) in 17 places, all below massif's threshold (1.00%)
+|   
+->07.70% (131,072B) 0x4AB559F: CRYPTO_aligned_alloc (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| ->07.70% (131,072B) 0x4AA447B: ossl_ht_new (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|   ->07.70% (131,072B) 0x4AB2393: ossl_namemap_new (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|     ->07.70% (131,072B) 0x4AB23DF: ossl_stored_namemap_new (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|       ->07.70% (131,072B) 0x4AB05A7: default_context_do_init_ossl_ (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|         ->07.70% (131,072B) 0x4ED3E57: __pthread_once_slow (pthread_once.c:116)
+|           ->07.70% (131,072B) 0x4AC98AB: CRYPTO_THREAD_run_once (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|             ->07.70% (131,072B) 0x4AB0A9F: ossl_lib_ctx_get_concrete (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|               ->07.70% (131,072B) 0x4AB0DA3: ossl_lib_ctx_get_data (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|                 ->07.70% (131,072B) 0x4A8577F: evp_generic_fetch (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|                   ->07.70% (131,072B) 0x29EDB3: fetch_ossl_objects (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|                     ->07.70% (131,072B) 0x4ED3E57: __pthread_once_slow (pthread_once.c:116)
+|                       ->07.70% (131,072B) 0x29F177: oqs_aes_128_ctr (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|                         ->07.70% (131,072B) 0x42DD7F: AES128_CTR_inc_stream_iv (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|                           ->07.70% (131,072B) 0x423DF7: pqov_uov_III_pkc_skc_neon_prng_gen_publicinputs (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|                             ->07.70% (131,072B) 0x420807: pqov_uov_III_pkc_skc_neon_expand_pk (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|                               ->07.70% (131,072B) 0x4205D7: pqov_uov_III_pkc_skc_neon_ov_expand_and_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|                                 ->07.70% (131,072B) 0x10FA67: OQS_SIG_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|                                   ->07.70% (131,072B) 0x10E107: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|                                     
+->00.95% (16,112B) in 1+ places, all below ms_print's threshold (01.00%)
+
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 31      3,435,497        1,705,120        1,657,460        44,972        2,688
+ 32      3,529,349        1,709,672        1,660,296        46,816        2,560
+ 33      3,624,527        1,714,160        1,663,009        48,415        2,736
+ 34      3,734,109        1,718,904        1,665,868        50,252        2,784
+96.91% (1,665,868B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->88.29% (1,517,604B) 0x4AB539F: CRYPTO_malloc (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| ->71.29% (1,225,440B) 0x4205C7: pqov_uov_III_pkc_skc_neon_ov_expand_and_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | ->71.29% (1,225,440B) 0x10FA67: OQS_SIG_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |   ->71.29% (1,225,440B) 0x10E107: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |     
+| ->11.01% (189,232B) 0x10E023: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | 
+| ->02.61% (44,808B) 0x4AAF4AF: OPENSSL_LH_insert (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | ->02.00% (34,416B) 0x4A61EC3: ERR_load_strings_const (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | ->02.00% (34,416B) in 33 places, all below massif's threshold (1.00%)
+| | |   
+| | ->00.60% (10,392B) in 1+ places, all below ms_print's threshold (01.00%)
+| | 
+| ->01.83% (31,396B) in 18 places, all below massif's threshold (1.00%)
+| | 
+| ->01.55% (26,728B) 0x4AA4947: ossl_ht_insert (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|   ->01.55% (26,728B) 0x4AB1AE7: namemap_add_name (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|     ->01.55% (26,728B) 0x4AB1FAF: ossl_namemap_add_name (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|       ->01.55% (26,728B) in 12 places, all below massif's threshold (1.00%)
+|         
+->07.63% (131,072B) 0x4AB559F: CRYPTO_aligned_alloc (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| ->07.63% (131,072B) 0x4AA447B: ossl_ht_new (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|   ->07.63% (131,072B) 0x4AB2393: ossl_namemap_new (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|     ->07.63% (131,072B) 0x4AB23DF: ossl_stored_namemap_new (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|       ->07.63% (131,072B) 0x4AB05A7: default_context_do_init_ossl_ (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|         ->07.63% (131,072B) 0x4ED3E57: __pthread_once_slow (pthread_once.c:116)
+|           ->07.63% (131,072B) 0x4AC98AB: CRYPTO_THREAD_run_once (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|             ->07.63% (131,072B) 0x4AB0A9F: ossl_lib_ctx_get_concrete (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|               ->07.63% (131,072B) 0x4AB0DA3: ossl_lib_ctx_get_data (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|                 ->07.63% (131,072B) 0x4A8577F: evp_generic_fetch (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|                   ->07.63% (131,072B) 0x29EDB3: fetch_ossl_objects (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|                     ->07.63% (131,072B) 0x4ED3E57: __pthread_once_slow (pthread_once.c:116)
+|                       ->07.63% (131,072B) 0x29F177: oqs_aes_128_ctr (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|                         ->07.63% (131,072B) 0x42DD7F: AES128_CTR_inc_stream_iv (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|                           ->07.63% (131,072B) 0x423DF7: pqov_uov_III_pkc_skc_neon_prng_gen_publicinputs (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|                             ->07.63% (131,072B) 0x420807: pqov_uov_III_pkc_skc_neon_expand_pk (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|                               ->07.63% (131,072B) 0x4205D7: pqov_uov_III_pkc_skc_neon_ov_expand_and_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|                                 ->07.63% (131,072B) 0x10FA67: OQS_SIG_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|                                   ->07.63% (131,072B) 0x10E107: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|                                     
+->01.00% (17,192B) in 4 places, all below massif's threshold (1.00%)
+  
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 35      3,890,954        1,721,520        1,667,193        51,511        2,816
+ 36      3,989,688        1,699,792        1,653,654        44,010        2,128
+ 37      4,121,015        1,715,808        1,667,272        46,040        2,496
+ 38      4,187,003        1,723,280        1,673,661        47,027        2,592
+ 39      4,285,825        1,730,576        1,680,455        48,265        1,856
+ 40      4,437,612        1,746,256        1,694,040        50,040        2,176
+ 41      4,532,737        1,757,552        1,704,068        51,420        2,064
+ 42      4,671,093        1,775,032        1,719,308        53,468        2,256
+ 43      4,769,900        1,782,080        1,725,660        54,308        2,112
+ 44      4,879,915        1,792,424        1,734,614        55,794        2,016
+ 45      4,978,517        1,802,552        1,743,369        57,087        2,096
+ 46      5,121,458        1,815,736        1,754,805        58,563        2,368
+ 47      5,268,469        1,830,992        1,768,009        60,375        2,608
+ 48      5,392,658        1,843,456        1,779,214        61,970        2,272
+96.52% (1,779,214B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->88.74% (1,635,870B) 0x4AB539F: CRYPTO_malloc (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| ->66.48% (1,225,440B) 0x4205C7: pqov_uov_III_pkc_skc_neon_ov_expand_and_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | ->66.48% (1,225,440B) 0x10FA67: OQS_SIG_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |   ->66.48% (1,225,440B) 0x10E107: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |     
+| ->10.27% (189,232B) 0x10E023: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | 
+| ->06.68% (123,128B) 0x4AB5507: CRYPTO_zalloc (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | ->03.39% (62,456B) in 38 places, all below massif's threshold (1.00%)
+| | | 
+| | ->01.75% (32,256B) 0x4AC92AF: ossl_sa_set (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | ->01.75% (32,256B) 0x4B08193: ossl_method_store_add (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |   ->01.75% (32,256B) 0x4AB132B: ossl_method_construct_this (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |     ->01.75% (32,256B) 0x4AB108B: algorithm_do_this (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |       ->01.75% (32,256B) 0x4AC7BBB: ossl_provider_doall_activated (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |         ->01.75% (32,256B) 0x4AB1193: ossl_algorithm_do_all (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |           ->01.75% (32,256B) 0x4AB150F: ossl_method_construct (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |             ->01.75% (32,256B) 0x4A85A13: evp_generic_fetch (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |               ->01.35% (24,960B) 0x29EE73: fetch_ossl_objects (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | |               | ->01.35% (24,960B) 0x4ED3E57: __pthread_once_slow (pthread_once.c:116)
+| | |               |   ->01.35% (24,960B) 0x29F177: oqs_aes_128_ctr (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | |               |     ->01.35% (24,960B) 0x42DD7F: AES128_CTR_inc_stream_iv (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | |               |       ->01.35% (24,960B) 0x423DF7: pqov_uov_III_pkc_skc_neon_prng_gen_publicinputs (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | |               |         ->01.35% (24,960B) 0x420807: pqov_uov_III_pkc_skc_neon_expand_pk (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | |               |           ->01.35% (24,960B) 0x4205D7: pqov_uov_III_pkc_skc_neon_ov_expand_and_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | |               |             ->01.35% (24,960B) 0x10FA67: OQS_SIG_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | |               |               ->01.35% (24,960B) 0x10E107: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | |               |                 
+| | |               ->00.40% (7,296B) in 1+ places, all below ms_print's threshold (01.00%)
+| | |               
+| | ->01.54% (28,416B) 0x4A8341B: evp_cipher_new (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |   ->01.54% (28,416B) 0x4A847CB: evp_cipher_from_algorithm (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |     ->01.54% (28,416B) 0x4A8521B: construct_evp_method (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |       ->01.54% (28,416B) 0x4AB12FB: ossl_method_construct_this (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |         ->01.54% (28,416B) 0x4AB108B: algorithm_do_this (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |           ->01.54% (28,416B) 0x4AC7BBB: ossl_provider_doall_activated (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |             ->01.54% (28,416B) 0x4AB1193: ossl_algorithm_do_all (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |               ->01.54% (28,416B) 0x4AB150F: ossl_method_construct (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |                 ->01.54% (28,416B) 0x4A85A13: evp_generic_fetch (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |                   ->01.54% (28,416B) 0x29EE73: fetch_ossl_objects (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |                     ->01.54% (28,416B) 0x4ED3E57: __pthread_once_slow (pthread_once.c:116)
+| |                       ->01.54% (28,416B) 0x29F177: oqs_aes_128_ctr (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |                         ->01.54% (28,416B) 0x42DD7F: AES128_CTR_inc_stream_iv (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |                           ->01.54% (28,416B) 0x423DF7: pqov_uov_III_pkc_skc_neon_prng_gen_publicinputs (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |                             ->01.54% (28,416B) 0x420807: pqov_uov_III_pkc_skc_neon_expand_pk (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |                               ->01.54% (28,416B) 0x4205D7: pqov_uov_III_pkc_skc_neon_ov_expand_and_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |                                 ->01.54% (28,416B) 0x10FA67: OQS_SIG_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |                                   ->01.54% (28,416B) 0x10E107: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |                                     
+| ->02.30% (42,408B) 0x4AAF4AF: OPENSSL_LH_insert (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | ->01.87% (34,416B) 0x4A61EC3: ERR_load_strings_const (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | ->01.87% (34,416B) in 33 places, all below massif's threshold (1.00%)
+| | |   
+| | ->00.43% (7,992B) in 1+ places, all below ms_print's threshold (01.00%)
+| | 
+| ->02.00% (36,816B) 0x4AA4947: ossl_ht_insert (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | ->02.00% (36,816B) 0x4AB1AE7: namemap_add_name (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |   ->01.45% (26,728B) 0x4AB1FAF: ossl_namemap_add_name (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |   | ->01.45% (26,728B) in 12 places, all below massif's threshold (1.00%)
+| |   |   
+| |   ->00.55% (10,088B) in 1+ places, all below ms_print's threshold (01.00%)
+| |   
+| ->01.02% (18,846B) in 31 places, all below massif's threshold (1.00%)
+|   
+->07.11% (131,072B) 0x4AB559F: CRYPTO_aligned_alloc (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| ->07.11% (131,072B) 0x4AA447B: ossl_ht_new (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|   ->07.11% (131,072B) 0x4AB2393: ossl_namemap_new (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|     ->07.11% (131,072B) 0x4AB23DF: ossl_stored_namemap_new (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|       ->07.11% (131,072B) 0x4AB05A7: default_context_do_init_ossl_ (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|         ->07.11% (131,072B) 0x4ED3E57: __pthread_once_slow (pthread_once.c:116)
+|           ->07.11% (131,072B) 0x4AC98AB: CRYPTO_THREAD_run_once (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|             ->07.11% (131,072B) 0x4AB0A9F: ossl_lib_ctx_get_concrete (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|               ->07.11% (131,072B) 0x4AB0DA3: ossl_lib_ctx_get_data (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|                 ->07.11% (131,072B) 0x4A8577F: evp_generic_fetch (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|                   ->07.11% (131,072B) 0x29EDB3: fetch_ossl_objects (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|                     ->07.11% (131,072B) 0x4ED3E57: __pthread_once_slow (pthread_once.c:116)
+|                       ->07.11% (131,072B) 0x29F177: oqs_aes_128_ctr (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|                         ->07.11% (131,072B) 0x42DD7F: AES128_CTR_inc_stream_iv (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|                           ->07.11% (131,072B) 0x423DF7: pqov_uov_III_pkc_skc_neon_prng_gen_publicinputs (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|                             ->07.11% (131,072B) 0x420807: pqov_uov_III_pkc_skc_neon_expand_pk (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|                               ->07.11% (131,072B) 0x4205D7: pqov_uov_III_pkc_skc_neon_ov_expand_and_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|                                 ->07.11% (131,072B) 0x10FA67: OQS_SIG_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|                                   ->07.11% (131,072B) 0x10E107: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|                                     
+->00.67% (12,272B) in 1+ places, all below ms_print's threshold (01.00%)
+
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 49      5,425,655        1,847,392        1,782,561        62,511        2,320
+ 50      5,488,388        1,854,160        1,788,373        63,419        2,368
+ 51      5,551,052        1,861,128        1,794,223        64,265        2,640
+ 52      5,558,123        1,862,000        1,795,035        64,405        2,560
+96.40% (1,795,035B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->88.71% (1,651,691B) 0x4AB539F: CRYPTO_malloc (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| ->65.81% (1,225,440B) 0x4205C7: pqov_uov_III_pkc_skc_neon_ov_expand_and_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | ->65.81% (1,225,440B) 0x10FA67: OQS_SIG_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |   ->65.81% (1,225,440B) 0x10E107: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |     
+| ->10.16% (189,232B) 0x10E023: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | 
+| ->07.34% (136,616B) 0x4AB5507: CRYPTO_zalloc (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | ->03.65% (67,960B) in 38 places, all below massif's threshold (1.00%)
+| | | 
+| | ->01.94% (36,096B) 0x4AC92AF: ossl_sa_set (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | ->01.94% (36,096B) 0x4B08193: ossl_method_store_add (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |   ->01.94% (36,096B) 0x4AB132B: ossl_method_construct_this (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |     ->01.94% (36,096B) 0x4AB108B: algorithm_do_this (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |       ->01.94% (36,096B) 0x4AC7BBB: ossl_provider_doall_activated (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |         ->01.94% (36,096B) 0x4AB1193: ossl_algorithm_do_all (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |           ->01.94% (36,096B) 0x4AB150F: ossl_method_construct (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |             ->01.94% (36,096B) 0x4A85A13: evp_generic_fetch (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |               ->01.55% (28,800B) 0x29EE73: fetch_ossl_objects (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | |               | ->01.55% (28,800B) 0x4ED3E57: __pthread_once_slow (pthread_once.c:116)
+| | |               |   ->01.55% (28,800B) 0x29F177: oqs_aes_128_ctr (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | |               |     ->01.55% (28,800B) 0x42DD7F: AES128_CTR_inc_stream_iv (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | |               |       ->01.55% (28,800B) 0x423DF7: pqov_uov_III_pkc_skc_neon_prng_gen_publicinputs (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | |               |         ->01.55% (28,800B) 0x420807: pqov_uov_III_pkc_skc_neon_expand_pk (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | |               |           ->01.55% (28,800B) 0x4205D7: pqov_uov_III_pkc_skc_neon_ov_expand_and_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | |               |             ->01.55% (28,800B) 0x10FA67: OQS_SIG_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | |               |               ->01.55% (28,800B) 0x10E107: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | |               |                 
+| | |               ->00.39% (7,296B) in 1+ places, all below ms_print's threshold (01.00%)
+| | |               
+| | ->01.75% (32,560B) 0x4A8341B: evp_cipher_new (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |   ->01.75% (32,560B) 0x4A847CB: evp_cipher_from_algorithm (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |     ->01.75% (32,560B) 0x4A8521B: construct_evp_method (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |       ->01.75% (32,560B) 0x4AB12FB: ossl_method_construct_this (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |         ->01.75% (32,560B) 0x4AB108B: algorithm_do_this (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |           ->01.75% (32,560B) 0x4AC7BBB: ossl_provider_doall_activated (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |             ->01.75% (32,560B) 0x4AB1193: ossl_algorithm_do_all (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |               ->01.75% (32,560B) 0x4AB150F: ossl_method_construct (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |                 ->01.75% (32,560B) 0x4A85A13: evp_generic_fetch (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |                   ->01.75% (32,560B) 0x29EE73: fetch_ossl_objects (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |                     ->01.75% (32,560B) 0x4ED3E57: __pthread_once_slow (pthread_once.c:116)
+| |                       ->01.75% (32,560B) 0x29F177: oqs_aes_128_ctr (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |                         ->01.75% (32,560B) 0x42DD7F: AES128_CTR_inc_stream_iv (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |                           ->01.75% (32,560B) 0x423DF7: pqov_uov_III_pkc_skc_neon_prng_gen_publicinputs (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |                             ->01.75% (32,560B) 0x420807: pqov_uov_III_pkc_skc_neon_expand_pk (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |                               ->01.75% (32,560B) 0x4205D7: pqov_uov_III_pkc_skc_neon_ov_expand_and_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |                                 ->01.75% (32,560B) 0x10FA67: OQS_SIG_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |                                   ->01.75% (32,560B) 0x10E107: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |                                     
+| ->02.28% (42,408B) 0x4AAF4AF: OPENSSL_LH_insert (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | ->01.85% (34,416B) 0x4A61EC3: ERR_load_strings_const (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | ->01.85% (34,416B) in 33 places, all below massif's threshold (1.00%)
+| | |   
+| | ->00.43% (7,992B) in 1+ places, all below ms_print's threshold (01.00%)
+| | 
+| ->02.05% (38,168B) 0x4AA4947: ossl_ht_insert (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | ->02.05% (38,168B) 0x4AB1AE7: namemap_add_name (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |   ->01.44% (26,728B) 0x4AB1FAF: ossl_namemap_add_name (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |   | ->01.44% (26,728B) in 12 places, all below massif's threshold (1.00%)
+| |   |   
+| |   ->00.61% (11,440B) in 1+ places, all below ms_print's threshold (01.00%)
+| |   
+| ->01.06% (19,827B) in 31 places, all below massif's threshold (1.00%)
+|   
+->07.04% (131,072B) 0x4AB559F: CRYPTO_aligned_alloc (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| ->07.04% (131,072B) 0x4AA447B: ossl_ht_new (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|   ->07.04% (131,072B) 0x4AB2393: ossl_namemap_new (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|     ->07.04% (131,072B) 0x4AB23DF: ossl_stored_namemap_new (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|       ->07.04% (131,072B) 0x4AB05A7: default_context_do_init_ossl_ (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|         ->07.04% (131,072B) 0x4ED3E57: __pthread_once_slow (pthread_once.c:116)
+|           ->07.04% (131,072B) 0x4AC98AB: CRYPTO_THREAD_run_once (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|             ->07.04% (131,072B) 0x4AB0A9F: ossl_lib_ctx_get_concrete (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|               ->07.04% (131,072B) 0x4AB0DA3: ossl_lib_ctx_get_data (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|                 ->07.04% (131,072B) 0x4A8577F: evp_generic_fetch (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|                   ->07.04% (131,072B) 0x29EDB3: fetch_ossl_objects (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|                     ->07.04% (131,072B) 0x4ED3E57: __pthread_once_slow (pthread_once.c:116)
+|                       ->07.04% (131,072B) 0x29F177: oqs_aes_128_ctr (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|                         ->07.04% (131,072B) 0x42DD7F: AES128_CTR_inc_stream_iv (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|                           ->07.04% (131,072B) 0x423DF7: pqov_uov_III_pkc_skc_neon_prng_gen_publicinputs (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|                             ->07.04% (131,072B) 0x420807: pqov_uov_III_pkc_skc_neon_expand_pk (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|                               ->07.04% (131,072B) 0x4205D7: pqov_uov_III_pkc_skc_neon_ov_expand_and_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|                                 ->07.04% (131,072B) 0x10FA67: OQS_SIG_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|                                   ->07.04% (131,072B) 0x10E107: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|                                     
+->00.66% (12,272B) in 1+ places, all below ms_print's threshold (01.00%)
+
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 53      5,620,674        1,868,112        1,800,707        65,181        2,224
+ 54      5,683,241        1,874,832        1,806,159        66,033        2,640
+ 55      5,736,588        1,880,624        1,811,266        66,862        2,496
+96.31% (1,811,266B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->88.69% (1,667,922B) 0x4AB539F: CRYPTO_malloc (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| ->65.16% (1,225,440B) 0x4205C7: pqov_uov_III_pkc_skc_neon_ov_expand_and_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | ->65.16% (1,225,440B) 0x10FA67: OQS_SIG_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |   ->65.16% (1,225,440B) 0x10E107: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |     
+| ->10.06% (189,232B) 0x10E023: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | 
+| ->07.99% (150,336B) 0x4AB5507: CRYPTO_zalloc (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | ->02.83% (53,304B) in 37 places, all below massif's threshold (1.00%)
+| | | 
+| | ->02.13% (40,064B) 0x4AC92AF: ossl_sa_set (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | ->02.13% (40,064B) 0x4B08193: ossl_method_store_add (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |   ->02.13% (40,064B) 0x4AB132B: ossl_method_construct_this (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |     ->02.13% (40,064B) 0x4AB108B: algorithm_do_this (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |       ->02.13% (40,064B) 0x4AC7BBB: ossl_provider_doall_activated (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |         ->02.13% (40,064B) 0x4AB1193: ossl_algorithm_do_all (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |           ->02.13% (40,064B) 0x4AB150F: ossl_method_construct (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |             ->02.13% (40,064B) 0x4A85A13: evp_generic_fetch (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |               ->01.74% (32,768B) 0x29EE73: fetch_ossl_objects (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | |               | ->01.74% (32,768B) 0x4ED3E57: __pthread_once_slow (pthread_once.c:116)
+| | |               |   ->01.74% (32,768B) 0x29F177: oqs_aes_128_ctr (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | |               |     ->01.74% (32,768B) 0x42DD7F: AES128_CTR_inc_stream_iv (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | |               |       ->01.74% (32,768B) 0x423DF7: pqov_uov_III_pkc_skc_neon_prng_gen_publicinputs (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | |               |         ->01.74% (32,768B) 0x420807: pqov_uov_III_pkc_skc_neon_expand_pk (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | |               |           ->01.74% (32,768B) 0x4205D7: pqov_uov_III_pkc_skc_neon_ov_expand_and_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | |               |             ->01.74% (32,768B) 0x10FA67: OQS_SIG_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | |               |               ->01.74% (32,768B) 0x10E107: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | |               |                 
+| | |               ->00.39% (7,296B) in 1+ places, all below ms_print's threshold (01.00%)
+| | |               
+| | ->01.97% (37,000B) 0x4A8341B: evp_cipher_new (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | ->01.97% (37,000B) 0x4A847CB: evp_cipher_from_algorithm (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |   ->01.97% (37,000B) 0x4A8521B: construct_evp_method (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |     ->01.97% (37,000B) 0x4AB12FB: ossl_method_construct_this (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |       ->01.97% (37,000B) 0x4AB108B: algorithm_do_this (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |         ->01.97% (37,000B) 0x4AC7BBB: ossl_provider_doall_activated (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |           ->01.97% (37,000B) 0x4AB1193: ossl_algorithm_do_all (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |             ->01.97% (37,000B) 0x4AB150F: ossl_method_construct (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |               ->01.97% (37,000B) 0x4A85A13: evp_generic_fetch (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |                 ->01.97% (37,000B) 0x29EE73: fetch_ossl_objects (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | |                   ->01.97% (37,000B) 0x4ED3E57: __pthread_once_slow (pthread_once.c:116)
+| | |                     ->01.97% (37,000B) 0x29F177: oqs_aes_128_ctr (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | |                       ->01.97% (37,000B) 0x42DD7F: AES128_CTR_inc_stream_iv (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | |                         ->01.97% (37,000B) 0x423DF7: pqov_uov_III_pkc_skc_neon_prng_gen_publicinputs (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | |                           ->01.97% (37,000B) 0x420807: pqov_uov_III_pkc_skc_neon_expand_pk (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | |                             ->01.97% (37,000B) 0x4205D7: pqov_uov_III_pkc_skc_neon_ov_expand_and_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | |                               ->01.97% (37,000B) 0x10FA67: OQS_SIG_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | |                                 ->01.97% (37,000B) 0x10E107: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | |                                   
+| | ->01.06% (19,968B) 0x4AAF1D7: OPENSSL_LH_new (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |   ->01.03% (19,456B) 0x4B08153: ossl_method_store_add (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |   | ->01.03% (19,456B) 0x4AB132B: ossl_method_construct_this (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |   |   ->01.03% (19,456B) 0x4AB108B: algorithm_do_this (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |   |     ->01.03% (19,456B) 0x4AC7BBB: ossl_provider_doall_activated (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |   |       ->01.03% (19,456B) 0x4AB1193: ossl_algorithm_do_all (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |   |         ->01.03% (19,456B) 0x4AB150F: ossl_method_construct (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |   |           ->01.03% (19,456B) 0x4A85A13: evp_generic_fetch (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |   |             ->01.03% (19,456B) in 2 places, all below massif's threshold (1.00%)
+| |   |               
+| |   ->00.03% (512B) in 1+ places, all below ms_print's threshold (01.00%)
+| |   
+| ->02.25% (42,408B) 0x4AAF4AF: OPENSSL_LH_insert (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | ->01.83% (34,416B) 0x4A61EC3: ERR_load_strings_const (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | ->01.83% (34,416B) in 33 places, all below massif's threshold (1.00%)
+| | |   
+| | ->00.42% (7,992B) in 1+ places, all below ms_print's threshold (01.00%)
+| | 
+| ->02.11% (39,728B) 0x4AA4947: ossl_ht_insert (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | ->02.11% (39,728B) 0x4AB1AE7: namemap_add_name (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |   ->01.42% (26,728B) 0x4AB1FAF: ossl_namemap_add_name (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |   | ->01.42% (26,728B) in 12 places, all below massif's threshold (1.00%)
+| |   |   
+| |   ->00.69% (13,000B) in 1+ places, all below ms_print's threshold (01.00%)
+| |   
+| ->01.10% (20,778B) in 31 places, all below massif's threshold (1.00%)
+|   
+->06.97% (131,072B) 0x4AB559F: CRYPTO_aligned_alloc (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| ->06.97% (131,072B) 0x4AA447B: ossl_ht_new (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|   ->06.97% (131,072B) 0x4AB2393: ossl_namemap_new (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|     ->06.97% (131,072B) 0x4AB23DF: ossl_stored_namemap_new (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|       ->06.97% (131,072B) 0x4AB05A7: default_context_do_init_ossl_ (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|         ->06.97% (131,072B) 0x4ED3E57: __pthread_once_slow (pthread_once.c:116)
+|           ->06.97% (131,072B) 0x4AC98AB: CRYPTO_THREAD_run_once (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|             ->06.97% (131,072B) 0x4AB0A9F: ossl_lib_ctx_get_concrete (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|               ->06.97% (131,072B) 0x4AB0DA3: ossl_lib_ctx_get_data (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|                 ->06.97% (131,072B) 0x4A8577F: evp_generic_fetch (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+|                   ->06.97% (131,072B) 0x29EDB3: fetch_ossl_objects (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|                     ->06.97% (131,072B) 0x4ED3E57: __pthread_once_slow (pthread_once.c:116)
+|                       ->06.97% (131,072B) 0x29F177: oqs_aes_128_ctr (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|                         ->06.97% (131,072B) 0x42DD7F: AES128_CTR_inc_stream_iv (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|                           ->06.97% (131,072B) 0x423DF7: pqov_uov_III_pkc_skc_neon_prng_gen_publicinputs (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|                             ->06.97% (131,072B) 0x420807: pqov_uov_III_pkc_skc_neon_expand_pk (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|                               ->06.97% (131,072B) 0x4205D7: pqov_uov_III_pkc_skc_neon_ov_expand_and_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|                                 ->06.97% (131,072B) 0x10FA67: OQS_SIG_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|                                   ->06.97% (131,072B) 0x10E107: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|                                     
+->00.65% (12,272B) in 1+ places, all below ms_print's threshold (01.00%)
+
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 56      5,828,381        1,880,968        1,812,954        67,070          944
+ 57     22,968,648        1,882,440        1,812,954        67,070        2,416
+ 58     23,658,269        1,879,784        1,812,058        67,038          688
+ 59     24,275,382        1,879,784        1,812,058        67,038          688
+ 60     24,337,922          432,632          368,991        62,745          896
+ 61     24,400,461          394,576          336,228        57,404          944
+ 62     24,463,013          355,152          302,150        51,978        1,024
+ 63     24,525,743          319,264          269,177        49,127          960
+ 64     24,588,283          281,448          239,254        41,442          752
+ 65     24,650,925          250,344          213,776        35,640          928
+85.39% (213,776B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->52.77% (132,096B) 0x4AB559F: CRYPTO_aligned_alloc (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| ->52.36% (131,072B) 0x4AA447B: ossl_ht_new (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | ->52.36% (131,072B) 0x4AB2393: ossl_namemap_new (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |   ->52.36% (131,072B) 0x4AB23DF: ossl_stored_namemap_new (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |     ->52.36% (131,072B) 0x4AB05A7: default_context_do_init_ossl_ (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |       ->52.36% (131,072B) 0x4ED3E57: __pthread_once_slow (pthread_once.c:116)
+| |         ->52.36% (131,072B) 0x4AC98AB: CRYPTO_THREAD_run_once (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |           ->52.36% (131,072B) 0x4AB0A9F: ossl_lib_ctx_get_concrete (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |             ->52.36% (131,072B) 0x4AB0DA3: ossl_lib_ctx_get_data (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |               ->52.36% (131,072B) 0x4A8577F: evp_generic_fetch (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |                 ->52.36% (131,072B) 0x29EDB3: fetch_ossl_objects (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |                   ->52.36% (131,072B) 0x4ED3E57: __pthread_once_slow (pthread_once.c:116)
+| |                     ->52.36% (131,072B) 0x29F177: oqs_aes_128_ctr (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |                       ->52.36% (131,072B) 0x42DD7F: AES128_CTR_inc_stream_iv (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |                         ->52.36% (131,072B) 0x423DF7: pqov_uov_III_pkc_skc_neon_prng_gen_publicinputs (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |                           ->52.36% (131,072B) 0x420807: pqov_uov_III_pkc_skc_neon_expand_pk (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |                             ->52.36% (131,072B) 0x4205D7: pqov_uov_III_pkc_skc_neon_ov_expand_and_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |                               ->52.36% (131,072B) 0x10FA67: OQS_SIG_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |                                 ->52.36% (131,072B) 0x10E107: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |                                   
+| ->00.41% (1,024B) in 1+ places, all below ms_print's threshold (01.00%)
+| 
+->28.54% (71,440B) 0x4AB539F: CRYPTO_malloc (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| ->16.78% (42,000B) 0x4AAF4AF: OPENSSL_LH_insert (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | ->13.75% (34,416B) 0x4A61EC3: ERR_load_strings_const (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | ->09.11% (22,800B) in 29 places, all below massif's threshold (1.00%)
+| | | | 
+| | | ->01.38% (3,456B) 0x4BFF96F: ossl_err_load_PROV_strings (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | | ->01.38% (3,456B) 0x4A65057: ossl_err_load_crypto_strings (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | |   ->01.38% (3,456B) 0x4AB449F: ossl_init_load_crypto_strings_ossl_ (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | |     ->01.38% (3,456B) 0x4ED3E57: __pthread_once_slow (pthread_once.c:116)
+| | | |       ->01.38% (3,456B) 0x4AC98AB: CRYPTO_THREAD_run_once (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | |         ->01.38% (3,456B) 0x4AB48AB: OPENSSL_init_crypto (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | |           ->01.38% (3,456B) 0x4A623CB: ossl_err_get_state_int (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | |             ->01.38% (3,456B) 0x4A655DB: ERR_set_mark (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | |               ->01.38% (3,456B) 0x4A11503: CONF_modules_load_file_ex (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | |                 ->01.38% (3,456B) 0x4A118CB: ossl_config_int (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | |                   ->01.38% (3,456B) 0x4AB43EF: ossl_init_config_ossl_ (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | |                     ->01.38% (3,456B) 0x4ED3E57: __pthread_once_slow (pthread_once.c:116)
+| | | |                       ->01.38% (3,456B) 0x4AC98AB: CRYPTO_THREAD_run_once (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | |                         ->01.38% (3,456B) 0x4AB4AF3: OPENSSL_init_crypto (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | |                           ->01.38% (3,456B) 0x4AC7A17: ossl_provider_doall_activated (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | |                             ->01.38% (3,456B) 0x4AB1193: ossl_algorithm_do_all (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | |                               ->01.38% (3,456B) 0x4AB150F: ossl_method_construct (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | |                                 ->01.38% (3,456B) 0x4A85A13: evp_generic_fetch (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | |                                   ->01.38% (3,456B) 0x29EDB3: fetch_ossl_objects (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | | |                                     ->01.38% (3,456B) 0x4ED3E57: __pthread_once_slow (pthread_once.c:116)
+| | | |                                       ->01.38% (3,456B) 0x29F177: oqs_aes_128_ctr (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | | |                                         ->01.38% (3,456B) 0x42DD7F: AES128_CTR_inc_stream_iv (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | | |                                           ->01.38% (3,456B) 0x423DF7: pqov_uov_III_pkc_skc_neon_prng_gen_publicinputs (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | | |                                             ->01.38% (3,456B) 0x420807: pqov_uov_III_pkc_skc_neon_expand_pk (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | | |                                               ->01.38% (3,456B) 0x4205D7: pqov_uov_III_pkc_skc_neon_ov_expand_and_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | | |                                                 ->01.38% (3,456B) 0x10FA67: OQS_SIG_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | | |                                                   ->01.38% (3,456B) 0x10E107: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | | |                                                     
+| | | ->01.12% (2,808B) 0x49A6EDF: ossl_err_load_ASN1_strings (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | | ->01.12% (2,808B) 0x4A64F97: ossl_err_load_crypto_strings (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | |   ->01.12% (2,808B) 0x4AB449F: ossl_init_load_crypto_strings_ossl_ (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | |     ->01.12% (2,808B) 0x4ED3E57: __pthread_once_slow (pthread_once.c:116)
+| | | |       ->01.12% (2,808B) 0x4AC98AB: CRYPTO_THREAD_run_once (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | |         ->01.12% (2,808B) 0x4AB48AB: OPENSSL_init_crypto (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | |           ->01.12% (2,808B) 0x4A623CB: ossl_err_get_state_int (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | |             ->01.12% (2,808B) 0x4A655DB: ERR_set_mark (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | |               ->01.12% (2,808B) 0x4A11503: CONF_modules_load_file_ex (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | |                 ->01.12% (2,808B) 0x4A118CB: ossl_config_int (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | |                   ->01.12% (2,808B) 0x4AB43EF: ossl_init_config_ossl_ (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | |                     ->01.12% (2,808B) 0x4ED3E57: __pthread_once_slow (pthread_once.c:116)
+| | | |                       ->01.12% (2,808B) 0x4AC98AB: CRYPTO_THREAD_run_once (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | |                         ->01.12% (2,808B) 0x4AB4AF3: OPENSSL_init_crypto (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | |                           ->01.12% (2,808B) 0x4AC7A17: ossl_provider_doall_activated (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | |                             ->01.12% (2,808B) 0x4AB1193: ossl_algorithm_do_all (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | |                               ->01.12% (2,808B) 0x4AB150F: ossl_method_construct (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | |                                 ->01.12% (2,808B) 0x4A85A13: evp_generic_fetch (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | |                                   ->01.12% (2,808B) 0x29EDB3: fetch_ossl_objects (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | | |                                     ->01.12% (2,808B) 0x4ED3E57: __pthread_once_slow (pthread_once.c:116)
+| | | |                                       ->01.12% (2,808B) 0x29F177: oqs_aes_128_ctr (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | | |                                         ->01.12% (2,808B) 0x42DD7F: AES128_CTR_inc_stream_iv (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | | |                                           ->01.12% (2,808B) 0x423DF7: pqov_uov_III_pkc_skc_neon_prng_gen_publicinputs (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | | |                                             ->01.12% (2,808B) 0x420807: pqov_uov_III_pkc_skc_neon_expand_pk (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | | |                                               ->01.12% (2,808B) 0x4205D7: pqov_uov_III_pkc_skc_neon_ov_expand_and_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | | |                                                 ->01.12% (2,808B) 0x10FA67: OQS_SIG_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | | |                                                   ->01.12% (2,808B) 0x10E107: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | | |                                                     
+| | | ->01.12% (2,808B) 0x4A851AF: ossl_err_load_EVP_strings (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | | ->01.12% (2,808B) 0x4A64F67: ossl_err_load_crypto_strings (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | |   ->01.12% (2,808B) 0x4AB449F: ossl_init_load_crypto_strings_ossl_ (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | |     ->01.12% (2,808B) 0x4ED3E57: __pthread_once_slow (pthread_once.c:116)
+| | | |       ->01.12% (2,808B) 0x4AC98AB: CRYPTO_THREAD_run_once (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | |         ->01.12% (2,808B) 0x4AB48AB: OPENSSL_init_crypto (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | |           ->01.12% (2,808B) 0x4A623CB: ossl_err_get_state_int (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | |             ->01.12% (2,808B) 0x4A655DB: ERR_set_mark (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | |               ->01.12% (2,808B) 0x4A11503: CONF_modules_load_file_ex (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | |                 ->01.12% (2,808B) 0x4A118CB: ossl_config_int (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | |                   ->01.12% (2,808B) 0x4AB43EF: ossl_init_config_ossl_ (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | |                     ->01.12% (2,808B) 0x4ED3E57: __pthread_once_slow (pthread_once.c:116)
+| | | |                       ->01.12% (2,808B) 0x4AC98AB: CRYPTO_THREAD_run_once (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | |                         ->01.12% (2,808B) 0x4AB4AF3: OPENSSL_init_crypto (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | |                           ->01.12% (2,808B) 0x4AC7A17: ossl_provider_doall_activated (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | |                             ->01.12% (2,808B) 0x4AB1193: ossl_algorithm_do_all (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | |                               ->01.12% (2,808B) 0x4AB150F: ossl_method_construct (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | |                                 ->01.12% (2,808B) 0x4A85A13: evp_generic_fetch (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | |                                   ->01.12% (2,808B) 0x29EDB3: fetch_ossl_objects (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | | |                                     ->01.12% (2,808B) 0x4ED3E57: __pthread_once_slow (pthread_once.c:116)
+| | | |                                       ->01.12% (2,808B) 0x29F177: oqs_aes_128_ctr (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | | |                                         ->01.12% (2,808B) 0x42DD7F: AES128_CTR_inc_stream_iv (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | | |                                           ->01.12% (2,808B) 0x423DF7: pqov_uov_III_pkc_skc_neon_prng_gen_publicinputs (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | | |                                             ->01.12% (2,808B) 0x420807: pqov_uov_III_pkc_skc_neon_expand_pk (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | | |                                               ->01.12% (2,808B) 0x4205D7: pqov_uov_III_pkc_skc_neon_ov_expand_and_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | | |                                                 ->01.12% (2,808B) 0x10FA67: OQS_SIG_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | | |                                                   ->01.12% (2,808B) 0x10E107: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | | |                                                     
+| | | ->01.02% (2,544B) 0x49F5CFF: ossl_err_load_CMP_strings (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |   ->01.02% (2,544B) 0x4A65027: ossl_err_load_crypto_strings (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |     ->01.02% (2,544B) 0x4AB449F: ossl_init_load_crypto_strings_ossl_ (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |       ->01.02% (2,544B) 0x4ED3E57: __pthread_once_slow (pthread_once.c:116)
+| | |         ->01.02% (2,544B) 0x4AC98AB: CRYPTO_THREAD_run_once (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |           ->01.02% (2,544B) 0x4AB48AB: OPENSSL_init_crypto (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |             ->01.02% (2,544B) 0x4A623CB: ossl_err_get_state_int (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |               ->01.02% (2,544B) 0x4A655DB: ERR_set_mark (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |                 ->01.02% (2,544B) 0x4A11503: CONF_modules_load_file_ex (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |                   ->01.02% (2,544B) 0x4A118CB: ossl_config_int (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |                     ->01.02% (2,544B) 0x4AB43EF: ossl_init_config_ossl_ (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |                       ->01.02% (2,544B) 0x4ED3E57: __pthread_once_slow (pthread_once.c:116)
+| | |                         ->01.02% (2,544B) 0x4AC98AB: CRYPTO_THREAD_run_once (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |                           ->01.02% (2,544B) 0x4AB4AF3: OPENSSL_init_crypto (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |                             ->01.02% (2,544B) 0x4AC7A17: ossl_provider_doall_activated (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |                               ->01.02% (2,544B) 0x4AB1193: ossl_algorithm_do_all (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |                                 ->01.02% (2,544B) 0x4AB150F: ossl_method_construct (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |                                   ->01.02% (2,544B) 0x4A85A13: evp_generic_fetch (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |                                     ->01.02% (2,544B) 0x29EDB3: fetch_ossl_objects (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | |                                       ->01.02% (2,544B) 0x4ED3E57: __pthread_once_slow (pthread_once.c:116)
+| | |                                         ->01.02% (2,544B) 0x29F177: oqs_aes_128_ctr (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | |                                           ->01.02% (2,544B) 0x42DD7F: AES128_CTR_inc_stream_iv (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | |                                             ->01.02% (2,544B) 0x423DF7: pqov_uov_III_pkc_skc_neon_prng_gen_publicinputs (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | |                                               ->01.02% (2,544B) 0x420807: pqov_uov_III_pkc_skc_neon_expand_pk (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | |                                                 ->01.02% (2,544B) 0x4205D7: pqov_uov_III_pkc_skc_neon_ov_expand_and_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | |                                                   ->01.02% (2,544B) 0x10FA67: OQS_SIG_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | |                                                     ->01.02% (2,544B) 0x10E107: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | |                                                       
+| | ->02.23% (5,592B) 0x4AEB5B7: OBJ_NAME_add (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | ->01.30% (3,264B) 0x4A92997: EVP_add_cipher (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | | ->01.30% (3,264B) in 136 places, all below massif's threshold (1.00%)
+| | | |   
+| | | ->00.93% (2,328B) in 1+ places, all below ms_print's threshold (01.00%)
+| | | 
+| | ->00.80% (1,992B) in 1+ places, all below ms_print's threshold (01.00%)
+| | 
+| ->08.77% (21,944B) 0x4AA4947: ossl_ht_insert (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | ->08.77% (21,944B) 0x4AB1AE7: namemap_add_name (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |   ->05.98% (14,976B) 0x4AB1FAF: ossl_namemap_add_name (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |   | ->02.20% (5,512B) in 10 places, all below massif's threshold (1.00%)
+| |   | | 
+| |   | ->02.08% (5,200B) 0x4AB228F: get_legacy_cipher_names (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |   | | ->02.08% (5,200B) 0x4AAF803: OPENSSL_LH_doall_arg_thunk (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |   | |   ->02.08% (5,200B) 0x4AEB7DB: OBJ_NAME_do_all (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |   | |     ->02.08% (5,200B) 0x4AB1787: ossl_namemap_stored (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |   | |       ->02.08% (5,200B) 0x4A8578B: evp_generic_fetch (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |   | |         ->02.08% (5,200B) 0x29EDB3: fetch_ossl_objects (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |   | |           ->02.08% (5,200B) 0x4ED3E57: __pthread_once_slow (pthread_once.c:116)
+| |   | |             ->02.08% (5,200B) 0x29F177: oqs_aes_128_ctr (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |   | |               ->02.08% (5,200B) 0x42DD7F: AES128_CTR_inc_stream_iv (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |   | |                 ->02.08% (5,200B) 0x423DF7: pqov_uov_III_pkc_skc_neon_prng_gen_publicinputs (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |   | |                   ->02.08% (5,200B) 0x420807: pqov_uov_III_pkc_skc_neon_expand_pk (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |   | |                     ->02.08% (5,200B) 0x4205D7: pqov_uov_III_pkc_skc_neon_ov_expand_and_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |   | |                       ->02.08% (5,200B) 0x10FA67: OQS_SIG_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |   | |                         ->02.08% (5,200B) 0x10E107: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |   | |                           
+| |   | ->01.70% (4,264B) 0x4AB2223: get_legacy_cipher_names (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |   |   ->01.70% (4,264B) 0x4AAF803: OPENSSL_LH_doall_arg_thunk (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |   |     ->01.70% (4,264B) 0x4AEB7DB: OBJ_NAME_do_all (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |   |       ->01.70% (4,264B) 0x4AB1787: ossl_namemap_stored (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |   |         ->01.70% (4,264B) 0x4A8578B: evp_generic_fetch (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |   |           ->01.70% (4,264B) 0x29EDB3: fetch_ossl_objects (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |   |             ->01.70% (4,264B) 0x4ED3E57: __pthread_once_slow (pthread_once.c:116)
+| |   |               ->01.70% (4,264B) 0x29F177: oqs_aes_128_ctr (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |   |                 ->01.70% (4,264B) 0x42DD7F: AES128_CTR_inc_stream_iv (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |   |                   ->01.70% (4,264B) 0x423DF7: pqov_uov_III_pkc_skc_neon_prng_gen_publicinputs (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |   |                     ->01.70% (4,264B) 0x420807: pqov_uov_III_pkc_skc_neon_expand_pk (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |   |                       ->01.70% (4,264B) 0x4205D7: pqov_uov_III_pkc_skc_neon_ov_expand_and_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |   |                         ->01.70% (4,264B) 0x10FA67: OQS_SIG_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |   |                           ->01.70% (4,264B) 0x10E107: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |   |                             
+| |   ->02.28% (5,720B) 0x4AB1C5B: ossl_namemap_add_names (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |   | ->02.28% (5,720B) 0x4A85207: construct_evp_method (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |   |   ->02.28% (5,720B) 0x4AB12FB: ossl_method_construct_this (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |   |     ->02.28% (5,720B) 0x4AB108B: algorithm_do_this (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |   |       ->02.28% (5,720B) 0x4AC7BBB: ossl_provider_doall_activated (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |   |         ->02.28% (5,720B) 0x4AB1193: ossl_algorithm_do_all (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |   |           ->02.28% (5,720B) 0x4AB150F: ossl_method_construct (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |   |             ->02.28% (5,720B) 0x4A85A13: evp_generic_fetch (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| |   |               ->01.70% (4,264B) 0x29EE73: fetch_ossl_objects (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |   |               | ->01.70% (4,264B) 0x4ED3E57: __pthread_once_slow (pthread_once.c:116)
+| |   |               |   ->01.70% (4,264B) 0x29F177: oqs_aes_128_ctr (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |   |               |     ->01.70% (4,264B) 0x42DD7F: AES128_CTR_inc_stream_iv (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |   |               |       ->01.70% (4,264B) 0x423DF7: pqov_uov_III_pkc_skc_neon_prng_gen_publicinputs (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |   |               |         ->01.70% (4,264B) 0x420807: pqov_uov_III_pkc_skc_neon_expand_pk (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |   |               |           ->01.70% (4,264B) 0x4205D7: pqov_uov_III_pkc_skc_neon_ov_expand_and_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |   |               |             ->01.70% (4,264B) 0x10FA67: OQS_SIG_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |   |               |               ->01.70% (4,264B) 0x10E107: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |   |               |                 
+| |   |               ->00.58% (1,456B) in 1+ places, all below ms_print's threshold (01.00%)
+| |   |               
+| |   ->00.50% (1,248B) in 1+ places, all below ms_print's threshold (01.00%)
+| |   
+| ->02.23% (5,592B) 0x4AEB577: OBJ_NAME_add (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | ->02.23% (5,592B) in 214 places, all below massif's threshold (1.00%)
+| |   
+| ->00.76% (1,904B) in 1+ places, all below ms_print's threshold (01.00%)
+| 
+->03.68% (9,216B) 0x4AAF46B: OPENSSL_LH_insert (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| ->03.27% (8,192B) 0x4A61EC3: ERR_load_strings_const (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | ->03.27% (8,192B) 0x4AACA0F: ossl_err_load_HTTP_strings (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | | ->03.27% (8,192B) 0x4A64FFF: ossl_err_load_crypto_strings (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |   ->03.27% (8,192B) 0x4AB449F: ossl_init_load_crypto_strings_ossl_ (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |     ->03.27% (8,192B) 0x4ED3E57: __pthread_once_slow (pthread_once.c:116)
+| | |       ->03.27% (8,192B) 0x4AC98AB: CRYPTO_THREAD_run_once (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |         ->03.27% (8,192B) 0x4AB48AB: OPENSSL_init_crypto (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |           ->03.27% (8,192B) 0x4A623CB: ossl_err_get_state_int (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |             ->03.27% (8,192B) 0x4A655DB: ERR_set_mark (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |               ->03.27% (8,192B) 0x4A11503: CONF_modules_load_file_ex (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |                 ->03.27% (8,192B) 0x4A118CB: ossl_config_int (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |                   ->03.27% (8,192B) 0x4AB43EF: ossl_init_config_ossl_ (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |                     ->03.27% (8,192B) 0x4ED3E57: __pthread_once_slow (pthread_once.c:116)
+| | |                       ->03.27% (8,192B) 0x4AC98AB: CRYPTO_THREAD_run_once (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |                         ->03.27% (8,192B) 0x4AB4AF3: OPENSSL_init_crypto (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |                           ->03.27% (8,192B) 0x4AC7A17: ossl_provider_doall_activated (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |                             ->03.27% (8,192B) 0x4AB1193: ossl_algorithm_do_all (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |                               ->03.27% (8,192B) 0x4AB150F: ossl_method_construct (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |                                 ->03.27% (8,192B) 0x4A85A13: evp_generic_fetch (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| | |                                   ->03.27% (8,192B) 0x29EDB3: fetch_ossl_objects (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | |                                     ->03.27% (8,192B) 0x4ED3E57: __pthread_once_slow (pthread_once.c:116)
+| | |                                       ->03.27% (8,192B) 0x29F177: oqs_aes_128_ctr (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | |                                         ->03.27% (8,192B) 0x42DD7F: AES128_CTR_inc_stream_iv (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | |                                           ->03.27% (8,192B) 0x423DF7: pqov_uov_III_pkc_skc_neon_prng_gen_publicinputs (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | |                                             ->03.27% (8,192B) 0x420807: pqov_uov_III_pkc_skc_neon_expand_pk (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | |                                               ->03.27% (8,192B) 0x4205D7: pqov_uov_III_pkc_skc_neon_ov_expand_and_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | |                                                 ->03.27% (8,192B) 0x10FA67: OQS_SIG_verify (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | |                                                   ->03.27% (8,192B) 0x10E107: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | |                                                     
+| | ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+| | 
+| ->00.41% (1,024B) in 1+ places, all below ms_print's threshold (01.00%)
+| 
+->00.41% (1,024B) in 1+ places, all below ms_print's threshold (01.00%)
+
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 66     24,713,577          225,384          192,144        32,312          928
+ 67     24,776,132           85,720           55,152        29,816          752
+ 68     24,838,698           79,880           51,552        27,416          912
+ 69     24,901,259           74,392           48,288        25,240          864
+ 70     24,963,800           39,768           27,128        11,904          736

@@ -1,0 +1,21 @@
+version: 3.5.0
+built on: Tue Jun 10 15:33:47 2025 UTC
+options: bn(64,64)
+compiler: gcc -fPIC -pthread -Wa,--noexecstack -Wall -O3 -DOPENSSL_USE_NODELETE -DOPENSSL_PIC -DOPENSSL_BUILDING_OPENSSL -DNDEBUG
+CPUINFO: OPENSSL_armcap=0x81
+                               keygen    encaps    decaps keygens/s  encaps/s  decaps/s
+                frodo640aes 0.016993s 0.017237s 0.017217s      58.8      58.0      58.1
+              frodo640shake 0.005681s 0.006328s 0.006264s     176.0     158.0     159.6
+                frodo976aes 0.039204s 0.040093s 0.039643s      25.5      24.9      25.2
+              frodo976shake 0.012572s 0.014354s 0.013966s      79.5      69.7      71.6
+               frodo1344aes 0.073990s 0.075050s 0.074988s      13.5      13.3      13.3
+             frodo1344shake 0.022951s 0.025497s 0.025540s      43.6      39.2      39.2
+                     bikel1 0.042628s 0.002236s 0.035053s      23.5     447.1      28.5
+                     bikel3 0.132247s 0.006852s 0.110812s       7.6     145.9       9.0
+                     bikel5 0.331099s 0.017202s 0.277870s       3.0      58.1       3.6
+                     hqc128 0.004975s 0.009924s 0.015045s     201.0     100.8      66.5
+                     hqc192 0.015149s 0.030385s 0.045662s      66.0      32.9      21.9
+                     hqc256 0.027719s 0.055424s 0.083649s      36.1      18.0      12.0
+                 ML-KEM-512 0.000080s 0.000051s 0.000076s   12527.7   19758.0   13106.1
+                 ML-KEM-768 0.000121s 0.000067s 0.000105s    8279.4   14818.7    9539.9
+                ML-KEM-1024 0.000176s 0.000088s 0.000136s    5681.3   11415.7    7328.8

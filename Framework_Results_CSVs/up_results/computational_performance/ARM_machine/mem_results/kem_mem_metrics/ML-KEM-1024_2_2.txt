@@ -1,0 +1,369 @@
+--------------------------------------------------------------------------------
+Command:            /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem ML-KEM-1024 2
+Massif arguments:   --stacks=yes --massif-out-file=/home/cluserp2/pqc-evaluation-tools/tmp/mem_test_tmp/massif.out
+ms_print arguments: /home/cluserp2/pqc-evaluation-tools/tmp/mem_test_tmp/massif.out
+--------------------------------------------------------------------------------
+
+
+    KB
+31.89^                                             #                          
+     |                                         :::@#:::::::::::::             
+     |                                         :::@#: ::: ::::: :  ::         
+     |                                         :::@#: ::: ::::: :@@::@@@:     
+     |                                         :::@#: ::: ::::: :@ ::@@ :     
+     |                                         :::@#: ::: ::::: :@ ::@@ :     
+     |                                         :::@#: ::: ::::: :@ ::@@ :     
+     |                                         :::@#: ::: ::::: :@ ::@@ :     
+     |                                         :::@#: ::: ::::: :@ ::@@ :     
+     |                                         :::@#: ::: ::::: :@ ::@@ :     
+     |                                        @:::@#: ::: ::::: :@ ::@@ :     
+     |                                       @@:::@#: ::: ::::: :@ ::@@ :     
+     |                                 @     @@:::@#: ::: ::::: :@ ::@@ :     
+     |                                 @     @@:::@#: ::: ::::: :@ ::@@ :     
+     |                                 @:@@::@@:::@#: ::: ::::: :@ ::@@ ::::: 
+     |                                 @:@ ::@@:::@#: ::: ::::: :@ ::@@ ::: ::
+     |                                 @:@ ::@@:::@#: ::: ::::: :@ ::@@ ::: ::
+     |                                 @:@ ::@@:::@#: ::: ::::: :@ ::@@ ::: ::
+     |  ::                          :: @:@ ::@@:::@#: ::: ::::: :@ ::@@ ::: ::
+     |  :  :@::::::::::::::::::::::::: @:@ ::@@:::@#: ::: ::::: :@ ::@@ ::: :@
+   0 +----------------------------------------------------------------------->ki
+     0                                                                   713.0
+
+Number of snapshots: 50
+ Detailed snapshots: [5, 15, 17, 20, 21, 25, 26 (peak), 38, 41, 43, 49]
+
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+  0              0                0                0             0            0
+  1         13,756              336                0             0          336
+  2         29,222            4,352                0             0        4,352
+  3         40,781            1,104                0             0        1,104
+  4         53,320            2,000                0             0        2,000
+  5         62,195            2,000                0             0        2,000
+00.00% (0B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+  6         74,955            1,680                0             0        1,680
+  7         88,432            1,936                0             0        1,936
+  8        263,482            1,680                0             0        1,680
+  9        277,626            1,936                0             0        1,936
+ 10        285,487            1,680                0             0        1,680
+ 11        296,442            2,000                0             0        2,000
+ 12        311,385            3,368            1,024             8        2,336
+ 13        320,595            3,304            1,024             8        2,272
+ 14        331,118            1,528            1,024             8          496
+ 15        338,642           13,896           12,056            80        1,760
+86.76% (12,056B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->46.52% (6,464B) 0x4AB539F: CRYPTO_malloc (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| ->22.80% (3,168B) 0x10FCEB: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | 
+| ->11.28% (1,568B) 0x10FCDF: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | 
+| ->11.28% (1,568B) 0x10FCF7: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | 
+| ->01.15% (160B) in 3 places, all below massif's threshold (1.00%)
+|   
+->36.85% (5,120B) 0x4EBA233: _IO_file_doallocate (filedoalloc.c:101)
+| ->36.85% (5,120B) 0x4EC88FF: _IO_doallocbuf (genops.c:347)
+|   ->36.85% (5,120B) 0x4EC88FF: _IO_doallocbuf (genops.c:342)
+|     ->29.48% (4,096B) 0x4EC6BBB: _IO_file_xsgetn (fileops.c:1287)
+|     | ->29.48% (4,096B) 0x4EBB227: fread (iofread.c:38)
+|     |   ->29.48% (4,096B) 0x1103C3: oqs_fload (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+|     |     ->29.48% (4,096B) 0x10FD4F: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+|     |       
+|     ->07.37% (1,024B) 0x4EC7CCB: _IO_file_overflow@@GLIBC_2.17 (fileops.c:744)
+|       ->07.37% (1,024B) 0x4EC6E67: _IO_new_file_xsputn (fileops.c:1243)
+|         ->07.37% (1,024B) 0x4EC6E67: _IO_file_xsputn@@GLIBC_2.17 (fileops.c:1196)
+|           ->07.37% (1,024B) 0x4EBC847: puts (ioputs.c:40)
+|             ->07.37% (1,024B) 0x10F81F: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+|               
+->03.40% (472B) 0x4EBAC77: __fopen_internal (iofopen.c:65)
+  ->03.40% (472B) 0x11039F: oqs_fload (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+    ->03.40% (472B) 0x10FD4F: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+      
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 16        348,237           10,224            7,744            64        2,416
+ 17        362,281           10,224            7,744            64        2,416
+75.74% (7,744B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->65.73% (6,720B) 0x4AB539F: CRYPTO_malloc (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| ->30.99% (3,168B) 0x10FCEB: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | 
+| ->15.34% (1,568B) 0x10FCDF: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | 
+| ->15.34% (1,568B) 0x10FCF7: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | 
+| ->02.50% (256B) 0x1114C7: OQS_MEM_aligned_alloc (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | ->02.50% (256B) 0x2D2317: SHA3_sha3_256_inc_init (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| |   ->02.50% (256B) 0x2D2113: SHA3_sha3_256 (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| |     ->02.50% (256B) 0x141E2B: PQCP_MLKEM_NATIVE_MLKEM1024_AARCH64_dec (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| |       ->02.50% (256B) 0x10FDC7: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| |         
+| ->01.56% (160B) in 3 places, all below massif's threshold (1.00%)
+|   
+->10.02% (1,024B) 0x4EBA233: _IO_file_doallocate (filedoalloc.c:101)
+| ->10.02% (1,024B) 0x4EC88FF: _IO_doallocbuf (genops.c:347)
+|   ->10.02% (1,024B) 0x4EC88FF: _IO_doallocbuf (genops.c:342)
+|     ->10.02% (1,024B) 0x4EC7CCB: _IO_file_overflow@@GLIBC_2.17 (fileops.c:744)
+|     | ->10.02% (1,024B) 0x4EC6E67: _IO_new_file_xsputn (fileops.c:1243)
+|     |   ->10.02% (1,024B) 0x4EC6E67: _IO_file_xsputn@@GLIBC_2.17 (fileops.c:1196)
+|     |     ->10.02% (1,024B) 0x4EBC847: puts (ioputs.c:40)
+|     |       ->10.02% (1,024B) 0x10F81F: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+|     |         
+|     ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+|     
+->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 18        376,325           10,224            7,744            64        2,416
+ 19        389,147           11,040            7,744            64        3,232
+ 20        399,251           16,088            7,488            56        8,544
+46.54% (7,488B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->40.18% (6,464B) 0x4AB539F: CRYPTO_malloc (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| ->19.69% (3,168B) 0x10FCEB: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | 
+| ->09.75% (1,568B) 0x10FCDF: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | 
+| ->09.75% (1,568B) 0x10FCF7: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | 
+| ->00.99% (160B) in 1+ places, all below ms_print's threshold (01.00%)
+| 
+->06.36% (1,024B) 0x4EBA233: _IO_file_doallocate (filedoalloc.c:101)
+| ->06.36% (1,024B) 0x4EC88FF: _IO_doallocbuf (genops.c:347)
+|   ->06.36% (1,024B) 0x4EC88FF: _IO_doallocbuf (genops.c:342)
+|     ->06.36% (1,024B) 0x4EC7CCB: _IO_file_overflow@@GLIBC_2.17 (fileops.c:744)
+|     | ->06.36% (1,024B) 0x4EC6E67: _IO_new_file_xsputn (fileops.c:1243)
+|     |   ->06.36% (1,024B) 0x4EC6E67: _IO_file_xsputn@@GLIBC_2.17 (fileops.c:1196)
+|     |     ->06.36% (1,024B) 0x4EBC847: puts (ioputs.c:40)
+|     |       ->06.36% (1,024B) 0x10F81F: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+|     |         
+|     ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+|     
+->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 21        410,663           17,000            7,488            56        9,456
+44.05% (7,488B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->38.02% (6,464B) 0x4AB539F: CRYPTO_malloc (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| ->18.64% (3,168B) 0x10FCEB: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | 
+| ->09.22% (1,568B) 0x10FCDF: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | 
+| ->09.22% (1,568B) 0x10FCF7: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | 
+| ->00.94% (160B) in 1+ places, all below ms_print's threshold (01.00%)
+| 
+->06.02% (1,024B) 0x4EBA233: _IO_file_doallocate (filedoalloc.c:101)
+| ->06.02% (1,024B) 0x4EC88FF: _IO_doallocbuf (genops.c:347)
+|   ->06.02% (1,024B) 0x4EC88FF: _IO_doallocbuf (genops.c:342)
+|     ->06.02% (1,024B) 0x4EC7CCB: _IO_file_overflow@@GLIBC_2.17 (fileops.c:744)
+|     | ->06.02% (1,024B) 0x4EC6E67: _IO_new_file_xsputn (fileops.c:1243)
+|     |   ->06.02% (1,024B) 0x4EC6E67: _IO_file_xsputn@@GLIBC_2.17 (fileops.c:1196)
+|     |     ->06.02% (1,024B) 0x4EBC847: puts (ioputs.c:40)
+|     |       ->06.02% (1,024B) 0x10F81F: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+|     |         
+|     ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+|     
+->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 22        418,684           32,144            8,352            64       23,728
+ 23        432,365           32,144            8,352            64       23,728
+ 24        439,743           32,160            8,352            64       23,744
+ 25        450,532           32,160            8,352            64       23,744
+25.97% (8,352B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->22.79% (7,328B) 0x4AB539F: CRYPTO_malloc (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| ->09.85% (3,168B) 0x10FCEB: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | 
+| ->04.88% (1,568B) 0x10FCDF: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | 
+| ->04.88% (1,568B) 0x10FCF7: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | 
+| ->02.69% (864B) 0x1114C7: OQS_MEM_aligned_alloc (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | ->02.69% (864B) 0x4BDF97: SHA3_shake128_x4_inc_init (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | | ->02.69% (864B) 0x14252B: PQCP_MLKEM_NATIVE_MLKEM1024_AARCH64_poly_rej_uniform_x4 (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | |   ->02.69% (864B) 0x3200BF: PQCP_MLKEM_NATIVE_MLKEM1024_AARCH64_indcpa_enc (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | |     ->02.69% (864B) 0x141EF7: PQCP_MLKEM_NATIVE_MLKEM1024_AARCH64_dec (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | |       ->02.69% (864B) 0x10FDC7: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | |         
+| | ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+| | 
+| ->00.50% (160B) in 1+ places, all below ms_print's threshold (01.00%)
+| 
+->03.18% (1,024B) 0x4EBA233: _IO_file_doallocate (filedoalloc.c:101)
+| ->03.18% (1,024B) 0x4EC88FF: _IO_doallocbuf (genops.c:347)
+|   ->03.18% (1,024B) 0x4EC88FF: _IO_doallocbuf (genops.c:342)
+|     ->03.18% (1,024B) 0x4EC7CCB: _IO_file_overflow@@GLIBC_2.17 (fileops.c:744)
+|     | ->03.18% (1,024B) 0x4EC6E67: _IO_new_file_xsputn (fileops.c:1243)
+|     |   ->03.18% (1,024B) 0x4EC6E67: _IO_file_xsputn@@GLIBC_2.17 (fileops.c:1196)
+|     |     ->03.18% (1,024B) 0x4EBC847: puts (ioputs.c:40)
+|     |       ->03.18% (1,024B) 0x10F81F: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+|     |         
+|     ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+|     
+->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 26        462,258           32,656            8,352            64       24,240
+25.58% (8,352B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->22.44% (7,328B) 0x4AB539F: CRYPTO_malloc (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| ->09.70% (3,168B) 0x10FCEB: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | 
+| ->04.80% (1,568B) 0x10FCDF: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | 
+| ->04.80% (1,568B) 0x10FCF7: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | 
+| ->02.65% (864B) 0x1114C7: OQS_MEM_aligned_alloc (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | ->02.65% (864B) 0x4BDF97: SHA3_shake128_x4_inc_init (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | | ->02.65% (864B) 0x14252B: PQCP_MLKEM_NATIVE_MLKEM1024_AARCH64_poly_rej_uniform_x4 (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | |   ->02.65% (864B) 0x3200BF: PQCP_MLKEM_NATIVE_MLKEM1024_AARCH64_indcpa_enc (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | |     ->02.65% (864B) 0x141EF7: PQCP_MLKEM_NATIVE_MLKEM1024_AARCH64_dec (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | |       ->02.65% (864B) 0x10FDC7: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | |         
+| | ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+| | 
+| ->00.49% (160B) in 1+ places, all below ms_print's threshold (01.00%)
+| 
+->03.14% (1,024B) 0x4EBA233: _IO_file_doallocate (filedoalloc.c:101)
+| ->03.14% (1,024B) 0x4EC88FF: _IO_doallocbuf (genops.c:347)
+|   ->03.14% (1,024B) 0x4EC88FF: _IO_doallocbuf (genops.c:342)
+|     ->03.14% (1,024B) 0x4EC7CCB: _IO_file_overflow@@GLIBC_2.17 (fileops.c:744)
+|     | ->03.14% (1,024B) 0x4EC6E67: _IO_new_file_xsputn (fileops.c:1243)
+|     |   ->03.14% (1,024B) 0x4EC6E67: _IO_file_xsputn@@GLIBC_2.17 (fileops.c:1196)
+|     |     ->03.14% (1,024B) 0x4EBC847: puts (ioputs.c:40)
+|     |       ->03.14% (1,024B) 0x10F81F: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+|     |         
+|     ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+|     
+->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 27        473,060           32,160            8,352            64       23,744
+ 28        487,262           32,160            8,352            64       23,744
+ 29        501,464           32,160            8,352            64       23,744
+ 30        513,636           32,240            8,352            64       23,824
+ 31        527,339           32,144            8,352            64       23,728
+ 32        541,541           32,144            8,352            64       23,728
+ 33        548,919           32,160            8,352            64       23,744
+ 34        561,123           32,240            8,352            64       23,824
+ 35        574,826           32,144            8,352            64       23,728
+ 36        589,028           32,144            8,352            64       23,728
+ 37        596,406           32,160            8,352            64       23,744
+ 38        607,520           28,952            7,488            56       21,408
+25.86% (7,488B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->22.33% (6,464B) 0x4AB539F: CRYPTO_malloc (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| ->10.94% (3,168B) 0x10FCEB: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | 
+| ->05.42% (1,568B) 0x10FCDF: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | 
+| ->05.42% (1,568B) 0x10FCF7: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | 
+| ->00.55% (160B) in 1+ places, all below ms_print's threshold (01.00%)
+| 
+->03.54% (1,024B) 0x4EBA233: _IO_file_doallocate (filedoalloc.c:101)
+| ->03.54% (1,024B) 0x4EC88FF: _IO_doallocbuf (genops.c:347)
+|   ->03.54% (1,024B) 0x4EC88FF: _IO_doallocbuf (genops.c:342)
+|     ->03.54% (1,024B) 0x4EC7CCB: _IO_file_overflow@@GLIBC_2.17 (fileops.c:744)
+|     | ->03.54% (1,024B) 0x4EC6E67: _IO_new_file_xsputn (fileops.c:1243)
+|     |   ->03.54% (1,024B) 0x4EC6E67: _IO_file_xsputn@@GLIBC_2.17 (fileops.c:1196)
+|     |     ->03.54% (1,024B) 0x4EBC847: puts (ioputs.c:40)
+|     |       ->03.54% (1,024B) 0x10F81F: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+|     |         
+|     ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+|     
+->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 39        618,702           30,912            8,352            64       22,496
+ 40        628,807           30,912            8,352            64       22,496
+ 41        641,382           28,952            7,488            56       21,408
+25.86% (7,488B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->22.33% (6,464B) 0x4AB539F: CRYPTO_malloc (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| ->10.94% (3,168B) 0x10FCEB: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | 
+| ->05.42% (1,568B) 0x10FCDF: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | 
+| ->05.42% (1,568B) 0x10FCF7: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | 
+| ->00.55% (160B) in 1+ places, all below ms_print's threshold (01.00%)
+| 
+->03.54% (1,024B) 0x4EBA233: _IO_file_doallocate (filedoalloc.c:101)
+| ->03.54% (1,024B) 0x4EC88FF: _IO_doallocbuf (genops.c:347)
+|   ->03.54% (1,024B) 0x4EC88FF: _IO_doallocbuf (genops.c:342)
+|     ->03.54% (1,024B) 0x4EC7CCB: _IO_file_overflow@@GLIBC_2.17 (fileops.c:744)
+|     | ->03.54% (1,024B) 0x4EC6E67: _IO_new_file_xsputn (fileops.c:1243)
+|     |   ->03.54% (1,024B) 0x4EC6E67: _IO_file_xsputn@@GLIBC_2.17 (fileops.c:1196)
+|     |     ->03.54% (1,024B) 0x4EBC847: puts (ioputs.c:40)
+|     |       ->03.54% (1,024B) 0x10F81F: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+|     |         
+|     ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+|     
+->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 42        648,512           28,968            7,488            56       21,424
+ 43        658,308           28,968            7,488            56       21,424
+25.85% (7,488B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->22.31% (6,464B) 0x4AB539F: CRYPTO_malloc (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| ->10.94% (3,168B) 0x10FCEB: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | 
+| ->05.41% (1,568B) 0x10FCDF: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | 
+| ->05.41% (1,568B) 0x10FCF7: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | 
+| ->00.55% (160B) in 1+ places, all below ms_print's threshold (01.00%)
+| 
+->03.53% (1,024B) 0x4EBA233: _IO_file_doallocate (filedoalloc.c:101)
+| ->03.53% (1,024B) 0x4EC88FF: _IO_doallocbuf (genops.c:347)
+|   ->03.53% (1,024B) 0x4EC88FF: _IO_doallocbuf (genops.c:342)
+|     ->03.53% (1,024B) 0x4EC7CCB: _IO_file_overflow@@GLIBC_2.17 (fileops.c:744)
+|     | ->03.53% (1,024B) 0x4EC6E67: _IO_new_file_xsputn (fileops.c:1243)
+|     |   ->03.53% (1,024B) 0x4EC6E67: _IO_file_xsputn@@GLIBC_2.17 (fileops.c:1196)
+|     |     ->03.53% (1,024B) 0x4EBC847: puts (ioputs.c:40)
+|     |       ->03.53% (1,024B) 0x10F81F: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+|     |         
+|     ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+|     
+->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 44        673,182           28,952            7,488            56       21,408
+ 45        683,895           10,224            7,744            64        2,416
+ 46        697,939           10,224            7,744            64        2,416
+ 47        711,983           10,224            7,744            64        2,416
+ 48        721,385            8,968            7,488            56        1,424
+ 49        730,137            1,832            1,024             8          800
+55.90% (1,024B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->55.90% (1,024B) 0x4EBA233: _IO_file_doallocate (filedoalloc.c:101)
+| ->55.90% (1,024B) 0x4EC88FF: _IO_doallocbuf (genops.c:347)
+|   ->55.90% (1,024B) 0x4EC88FF: _IO_doallocbuf (genops.c:342)
+|     ->55.90% (1,024B) 0x4EC7CCB: _IO_file_overflow@@GLIBC_2.17 (fileops.c:744)
+|     | ->55.90% (1,024B) 0x4EC6E67: _IO_new_file_xsputn (fileops.c:1243)
+|     |   ->55.90% (1,024B) 0x4EC6E67: _IO_file_xsputn@@GLIBC_2.17 (fileops.c:1196)
+|     |     ->55.90% (1,024B) 0x4EBC847: puts (ioputs.c:40)
+|     |       ->55.90% (1,024B) 0x10F81F: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+|     |         
+|     ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+|     
+->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+

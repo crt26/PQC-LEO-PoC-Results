@@ -1,0 +1,21 @@
+version: 3.5.0
+built on: Tue Jun 10 15:28:29 2025 UTC
+options: bn(64,64)
+compiler: gcc -fPIC -pthread -m64 -Wa,--noexecstack -Wall -O3 -DOPENSSL_USE_NODELETE -DL_ENDIAN -DOPENSSL_PIC -DOPENSSL_BUILDING_OPENSSL -DNDEBUG
+CPUINFO: OPENSSL_ia32cap=0x7ffaf3ffffebffff:0x00000000029c67af:0x00000000bc002e00:0x0000000000000000:0x0000000000000000
+                               keygen    encaps    decaps keygens/s  encaps/s  decaps/s
+                frodo640aes 0.000419s 0.000609s 0.000583s    2384.9    1643.3    1715.1
+              frodo640shake 0.001099s 0.001238s 0.001216s     910.3     808.0     822.3
+                frodo976aes 0.000846s 0.001133s 0.001097s    1182.0     882.6     911.7
+              frodo976shake 0.002321s 0.002564s 0.002528s     430.8     390.1     395.6
+               frodo1344aes 0.001471s 0.001985s 0.001921s     679.7     503.7     520.6
+             frodo1344shake 0.004188s 0.004562s 0.004496s     238.8     219.2     222.4
+                     bikel1 0.000247s 0.000046s 0.000816s    4049.9   21689.9    1224.8
+                     bikel3 0.000701s 0.000106s 0.002581s    1426.0    9403.1     387.4
+                     bikel5 0.001821s 0.000225s 0.006185s     549.0    4441.7     161.7
+                     hqc128 0.002078s 0.004172s 0.006334s     481.3     239.7     157.9
+                     hqc192 0.006373s 0.012792s 0.019268s     156.9      78.2      51.9
+                     hqc256 0.011582s 0.023184s 0.035193s      86.3      43.1      28.4
+                 ML-KEM-512 0.000035s 0.000022s 0.000033s   28188.3   45596.3   30005.8
+                 ML-KEM-768 0.000054s 0.000029s 0.000044s   18359.4   34876.1   22514.2
+                ML-KEM-1024 0.000084s 0.000038s 0.000059s   11919.2   26124.7   17008.8

@@ -1,0 +1,229 @@
+--------------------------------------------------------------------------------
+Command:            /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem ML-KEM-512 1
+Massif arguments:   --stacks=yes --massif-out-file=/home/cluserp2/pqc-evaluation-tools/tmp/mem_test_tmp/massif.out
+ms_print arguments: /home/cluserp2/pqc-evaluation-tools/tmp/mem_test_tmp/massif.out
+--------------------------------------------------------------------------------
+
+
+    KB
+16.84^                                                             ##         
+     |                                                        ::::@#          
+     |                                                        ::::@# ::::     
+     |                                                        ::::@# ::::     
+     |                                                        ::::@# :::::    
+     |                                                        ::::@# ::::::@  
+     |                                                        ::::@# ::::: @  
+     |                                                        ::::@# ::::: @  
+     |                                                        ::::@# ::::: @  
+     |                                                        ::::@# ::::: @: 
+     |                                                        ::::@# ::::: @: 
+     |                                                        ::::@# ::::: @: 
+     |   :                                                    ::::@# ::::: @: 
+     |   :                                                  : ::::@# ::::: @: 
+     |   :                                             :::::::::::@# ::::: @: 
+     |   ::                                            :::::::::::@# ::::: @: 
+     |   ::                                            :::::::::::@# ::::: @: 
+     |   ::                                         :: :::::::::::@# ::::: @:@
+     |   ::  ::@:@::::::::::::::::::::::::::     :  : ::::::::::::@# ::::: @:@
+     |  :::::: @:@::                        ::::::: : ::::::::::::@# ::::: @:@
+   0 +----------------------------------------------------------------------->ki
+     0                                                                   475.8
+
+Number of snapshots: 65
+ Detailed snapshots: [10, 13, 39, 41 (peak), 49, 59]
+
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+  0              0                0                0             0            0
+  1          1,077              512                0             0          512
+  2         13,756              336                0             0          336
+  3         17,926            1,376                0             0        1,376
+  4         23,688            7,424                0             0        7,424
+  5         29,248            4,352                0             0        4,352
+  6         37,205            1,456                0             0        1,456
+  7         40,807            1,104                0             0        1,104
+  8         49,629            1,680                0             0        1,680
+  9         53,346            2,000                0             0        2,000
+ 10         62,221            2,000                0             0        2,000
+00.00% (0B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 11         68,073            1,936                0             0        1,936
+ 12         73,802            1,936                0             0        1,936
+ 13         78,021            2,000                0             0        2,000
+00.00% (0B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 14         83,506            1,936                0             0        1,936
+ 15         88,458            1,936                0             0        1,936
+ 16        263,508            1,680                0             0        1,680
+ 17        271,311            1,440                0             0        1,440
+ 18        277,890            1,680                0             0        1,680
+ 19        285,513            1,680                0             0        1,680
+ 20        292,461            1,808                0             0        1,808
+ 21        301,193            1,120                0             0        1,120
+ 22        305,449              448                0             0          448
+ 23        311,549            3,304            1,024             8        2,272
+ 24        317,449            3,304            1,024             8        2,272
+ 25        325,610            1,752            1,024             8          720
+ 26        330,951            2,392            1,024             8        1,360
+ 27        336,091            5,688            4,824            64          800
+ 28        341,090            5,992            4,824            64        1,104
+ 29        345,465            5,496            4,608            56          832
+ 30        352,468            5,560            4,608            56          896
+ 31        359,490            5,560            4,608            56          896
+ 32        368,841            6,376            4,608            56        1,712
+ 33        372,714            5,560            4,608            56          896
+ 34        379,392           16,744            5,216            56       11,472
+ 35        382,805           16,744            5,216            56       11,472
+ 36        389,629           16,728            5,216            56       11,456
+ 37        397,007           16,744            5,216            56       11,472
+ 38        403,831           16,728            5,216            56       11,456
+ 39        407,796           16,744            5,216            56       11,472
+31.15% (5,216B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->25.04% (4,192B) 0x4AB539F: CRYPTO_malloc (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| ->09.75% (1,632B) 0x10FE3B: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | 
+| ->05.16% (864B) 0x1114C7: OQS_MEM_aligned_alloc (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | ->05.16% (864B) 0x4BDF97: SHA3_shake128_x4_inc_init (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | | ->05.16% (864B) 0x13D10B: PQCP_MLKEM_NATIVE_MLKEM512_AARCH64_poly_rej_uniform_x4 (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | |   ->05.16% (864B) 0x317F67: PQCP_MLKEM_NATIVE_MLKEM512_AARCH64_indcpa_enc (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | |     ->05.16% (864B) 0x13C8A7: PQCP_MLKEM_NATIVE_MLKEM512_AARCH64_enc_derand (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | |       ->05.16% (864B) 0x13C92F: PQCP_MLKEM_NATIVE_MLKEM512_AARCH64_enc (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | |         ->05.16% (864B) 0x10FEC7: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | |           
+| | ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+| | 
+| ->04.78% (800B) 0x10FE2F: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | 
+| ->04.59% (768B) 0x10FE47: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | 
+| ->00.76% (128B) in 1+ places, all below ms_print's threshold (01.00%)
+| 
+->06.12% (1,024B) 0x4EBA233: _IO_file_doallocate (filedoalloc.c:101)
+| ->06.12% (1,024B) 0x4EC88FF: _IO_doallocbuf (genops.c:347)
+|   ->06.12% (1,024B) 0x4EC88FF: _IO_doallocbuf (genops.c:342)
+|     ->06.12% (1,024B) 0x4EC7CCB: _IO_file_overflow@@GLIBC_2.17 (fileops.c:744)
+|     | ->06.12% (1,024B) 0x4EC6E67: _IO_new_file_xsputn (fileops.c:1243)
+|     |   ->06.12% (1,024B) 0x4EC6E67: _IO_file_xsputn@@GLIBC_2.17 (fileops.c:1196)
+|     |     ->06.12% (1,024B) 0x4EBC847: puts (ioputs.c:40)
+|     |       ->06.12% (1,024B) 0x10F81F: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+|     |         
+|     ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+|     
+->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 40        414,621           16,744            5,216            56       11,472
+ 41        419,490           17,240            5,216            56       11,968
+30.26% (5,216B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->24.32% (4,192B) 0x4AB539F: CRYPTO_malloc (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| ->09.47% (1,632B) 0x10FE3B: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | 
+| ->05.01% (864B) 0x1114C7: OQS_MEM_aligned_alloc (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | ->05.01% (864B) 0x4BDF97: SHA3_shake128_x4_inc_init (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | | ->05.01% (864B) 0x13D10B: PQCP_MLKEM_NATIVE_MLKEM512_AARCH64_poly_rej_uniform_x4 (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | |   ->05.01% (864B) 0x317F67: PQCP_MLKEM_NATIVE_MLKEM512_AARCH64_indcpa_enc (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | |     ->05.01% (864B) 0x13C8A7: PQCP_MLKEM_NATIVE_MLKEM512_AARCH64_enc_derand (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | |       ->05.01% (864B) 0x13C92F: PQCP_MLKEM_NATIVE_MLKEM512_AARCH64_enc (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | |         ->05.01% (864B) 0x10FEC7: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | |           
+| | ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+| | 
+| ->04.64% (800B) 0x10FE2F: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | 
+| ->04.45% (768B) 0x10FE47: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | 
+| ->00.74% (128B) in 1+ places, all below ms_print's threshold (01.00%)
+| 
+->05.94% (1,024B) 0x4EBA233: _IO_file_doallocate (filedoalloc.c:101)
+| ->05.94% (1,024B) 0x4EC88FF: _IO_doallocbuf (genops.c:347)
+|   ->05.94% (1,024B) 0x4EC88FF: _IO_doallocbuf (genops.c:342)
+|     ->05.94% (1,024B) 0x4EC7CCB: _IO_file_overflow@@GLIBC_2.17 (fileops.c:744)
+|     | ->05.94% (1,024B) 0x4EC6E67: _IO_new_file_xsputn (fileops.c:1243)
+|     |   ->05.94% (1,024B) 0x4EC6E67: _IO_file_xsputn@@GLIBC_2.17 (fileops.c:1196)
+|     |     ->05.94% (1,024B) 0x4EBC847: puts (ioputs.c:40)
+|     |       ->05.94% (1,024B) 0x10F81F: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+|     |         
+|     ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+|     
+->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 42        426,648           15,752            5,216            56       10,480
+ 43        430,061           15,752            5,216            56       10,480
+ 44        436,885           15,736            5,216            56       10,464
+ 45        440,794           15,752            5,216            56       10,480
+ 46        447,619           15,752            5,216            56       10,480
+ 47        453,670           14,088            4,608            56        9,424
+ 48        459,940           13,536            4,352            48        9,136
+ 49        467,325           13,536            4,352            48        9,136
+32.15% (4,352B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->24.59% (3,328B) 0x4AB539F: CRYPTO_malloc (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| ->12.06% (1,632B) 0x10FE3B: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | 
+| ->05.91% (800B) 0x10FE2F: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | 
+| ->05.67% (768B) 0x10FE47: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+| | 
+| ->00.95% (128B) in 1+ places, all below ms_print's threshold (01.00%)
+| 
+->07.57% (1,024B) 0x4EBA233: _IO_file_doallocate (filedoalloc.c:101)
+| ->07.57% (1,024B) 0x4EC88FF: _IO_doallocbuf (genops.c:347)
+|   ->07.57% (1,024B) 0x4EC88FF: _IO_doallocbuf (genops.c:342)
+|     ->07.57% (1,024B) 0x4EC7CCB: _IO_file_overflow@@GLIBC_2.17 (fileops.c:744)
+|     | ->07.57% (1,024B) 0x4EC6E67: _IO_new_file_xsputn (fileops.c:1243)
+|     |   ->07.57% (1,024B) 0x4EC6E67: _IO_file_xsputn@@GLIBC_2.17 (fileops.c:1196)
+|     |     ->07.57% (1,024B) 0x4EBC847: puts (ioputs.c:40)
+|     |       ->07.57% (1,024B) 0x10F81F: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+|     |         
+|     ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+|     
+->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 50        469,693           13,536            4,352            48        9,136
+ 51        472,557            5,168            4,352            48          768
+ 52        473,653            6,472            4,824            64        1,584
+ 53        474,758            9,888            8,920            72          896
+ 54        475,851            5,960            4,824            64        1,072
+ 55        476,963            5,760            4,352            48        1,360
+ 56        478,268            4,864            4,352            48          464
+ 57        479,375            1,912            1,024             8          880
+ 58        480,456            1,720            1,024             8          688
+ 59        481,567            2,632            1,024             8        1,600
+38.91% (1,024B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->38.91% (1,024B) 0x4EBA233: _IO_file_doallocate (filedoalloc.c:101)
+| ->38.91% (1,024B) 0x4EC88FF: _IO_doallocbuf (genops.c:347)
+|   ->38.91% (1,024B) 0x4EC88FF: _IO_doallocbuf (genops.c:342)
+|     ->38.91% (1,024B) 0x4EC7CCB: _IO_file_overflow@@GLIBC_2.17 (fileops.c:744)
+|     | ->38.91% (1,024B) 0x4EC6E67: _IO_new_file_xsputn (fileops.c:1243)
+|     |   ->38.91% (1,024B) 0x4EC6E67: _IO_file_xsputn@@GLIBC_2.17 (fileops.c:1196)
+|     |     ->38.91% (1,024B) 0x4EBC847: puts (ioputs.c:40)
+|     |     | ->38.91% (1,024B) 0x10F81F: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_kem_mem)
+|     |     |   
+|     |     ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+|     |     
+|     ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+|     
+->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 60        482,780            2,696            1,024             8        1,664
+ 61        483,922            1,704            1,024             8          672
+ 62        485,057            1,832            1,024             8          800
+ 63        486,138              736                0             0          736
+ 64        487,217              624                0             0          624

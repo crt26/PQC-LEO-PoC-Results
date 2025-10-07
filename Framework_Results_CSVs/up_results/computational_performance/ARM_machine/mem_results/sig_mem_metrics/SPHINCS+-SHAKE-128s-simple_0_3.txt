@@ -1,0 +1,236 @@
+--------------------------------------------------------------------------------
+Command:            /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem SPHINCS+-SHAKE-128s-simple 0
+Massif arguments:   --stacks=yes --massif-out-file=/home/cluserp2/pqc-evaluation-tools/tmp/mem_test_tmp/massif.out
+ms_print arguments: /home/cluserp2/pqc-evaluation-tools/tmp/mem_test_tmp/massif.out
+--------------------------------------------------------------------------------
+
+
+    KB
+7.594^#                                                                       
+     |#                                                                       
+     |#                                                                       
+     |#                                                                       
+     |#                                                                       
+     |#                                                                       
+     |#                                                                       
+     |#                                                                       
+     |#                                                                       
+     |#  :@@:::::::::::::::::::::::::::::::::::::@:: ::::::   :::::: ::::::: @
+     |#:::@ ::: :::: :: :: :: :: :: :: :: : : :: @: :: ::: :@@: ::  :::: ::::@
+     |#: :@ ::: :::: :: :: :: :: :: :: :: : : :: @: :: ::: :@ : ::  :::: ::::@
+     |#: :@ ::: :::: :: :: :: :: :: :: :: : : :: @: :: ::: :@ : ::  :::: ::::@
+     |#: :@ ::: :::: :: :: :: :: :: :: :: : : :: @: :: ::: :@ : ::  :::: ::::@
+     |#: :@ ::: :::: :: :: :: :: :: :: :: : : :: @: :: ::: :@ : ::  :::: ::::@
+     |#: :@ ::: :::: :: :: :: :: :: :: :: : : :: @: :: ::: :@ : ::  :::: ::::@
+     |#: :@ ::: :::: :: :: :: :: :: :: :: : : :: @: :: ::: :@ : ::  :::: ::::@
+     |#: :@ ::: :::: :: :: :: :: :: :: :: : : :: @: :: ::: :@ : ::  :::: ::::@
+     |#: :@ ::: :::: :: :: :: :: :: :: :: : : :: @: :: ::: :@ : ::  :::: ::::@
+     |#: :@ ::: :::: :: :: :: :: :: :: :: : : :: @: :: ::: :@ : ::  :::: ::::@
+   0 +----------------------------------------------------------------------->Gi
+     0                                                                   1.072
+
+Number of snapshots: 52
+ Detailed snapshots: [1 (peak), 4, 30, 38, 51]
+
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+  0              0                0                0             0            0
+  1         20,624            7,776                0             0        7,776
+00.00% (0B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+  2     23,458,529            4,080            1,208            40        2,832
+  3     54,907,315            4,424            1,464            48        2,912
+  4     79,563,840            4,424            1,464            48        2,912
+33.09% (1,464B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->23.15% (1,024B) 0x4EBA233: _IO_file_doallocate (filedoalloc.c:101)
+| ->23.15% (1,024B) 0x4EC88FF: _IO_doallocbuf (genops.c:347)
+|   ->23.15% (1,024B) 0x4EC88FF: _IO_doallocbuf (genops.c:342)
+|     ->23.15% (1,024B) 0x4EC7CCB: _IO_file_overflow@@GLIBC_2.17 (fileops.c:744)
+|     | ->23.15% (1,024B) 0x4EC6E67: _IO_new_file_xsputn (fileops.c:1243)
+|     |   ->23.15% (1,024B) 0x4EC6E67: _IO_file_xsputn@@GLIBC_2.17 (fileops.c:1196)
+|     |     ->23.15% (1,024B) 0x4EBC847: puts (ioputs.c:40)
+|     |       ->23.15% (1,024B) 0x10DB9F: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|     |         
+|     ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+|     
+->09.95% (440B) 0x4AB539F: CRYPTO_malloc (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| ->05.79% (256B) 0x10E9A7: OQS_MEM_aligned_alloc (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | ->05.79% (256B) 0x42FD47: SHA3_shake256_inc_init (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |   ->05.79% (256B) 0x42FB27: SHA3_shake256 (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |     ->05.79% (256B) 0x148907: PQCLEAN_SPHINCSSHAKE128SSIMPLE_CLEAN_thash (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |     | ->05.79% (256B) 0x344947: PQCLEAN_SPHINCSSHAKE128SSIMPLE_CLEAN_wots_gen_leafx1 (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |     | | ->05.79% (256B) 0x34477F: PQCLEAN_SPHINCSSHAKE128SSIMPLE_CLEAN_treehashx1 (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |     | |   ->05.79% (256B) 0x3446E3: PQCLEAN_SPHINCSSHAKE128SSIMPLE_CLEAN_merkle_gen_root (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |     | |     ->05.79% (256B) 0x148387: PQCLEAN_SPHINCSSHAKE128SSIMPLE_CLEAN_crypto_sign_keypair (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |     | |       ->05.79% (256B) 0x10F98B: OQS_SIG_keypair (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |     | |         ->05.79% (256B) 0x10DFAF: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |     | |           
+| |     | ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+| |     | 
+| |     ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+| |     
+| ->01.99% (88B) 0x1481EB: OQS_SIG_sphincs_shake_128s_simple_new (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | ->01.99% (88B) 0x10DDF3: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |   
+| ->01.45% (64B) 0x10DF8F: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | 
+| ->00.72% (32B) in 1+ places, all below ms_print's threshold (01.00%)
+| 
+->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+  5     99,287,293            4,424            1,464            48        2,912
+  6    122,632,325            4,520            1,464            48        3,008
+  7    141,719,909            4,424            1,464            48        2,912
+  8    162,601,331            4,520            1,464            48        3,008
+  9    178,747,661            4,424            1,464            48        2,912
+ 10    203,862,339            4,504            1,464            48        2,992
+ 11    216,421,387            4,520            1,464            48        3,008
+ 12    243,331,475            4,520            1,464            48        3,008
+ 13    263,141,105            4,424            1,464            48        2,912
+ 14    294,722,177            4,424            1,464            48        2,912
+ 15    316,827,060            4,424            1,464            48        2,912
+ 16    335,777,021            4,424            1,464            48        2,912
+ 17    364,198,639            4,424            1,464            48        2,912
+ 18    389,465,149            4,424            1,464            48        2,912
+ 19    408,412,875            4,424            1,464            48        2,912
+ 20    435,330,992            4,424            1,464            48        2,912
+ 21    456,864,054            4,424            1,464            48        2,912
+ 22    483,782,078            4,424            1,464            48        2,912
+ 23    510,700,160            4,408            1,464            48        2,896
+ 24    543,000,857            4,424            1,464            48        2,912
+ 25    559,153,458            4,424            1,464            48        2,912
+ 26    586,071,637            4,424            1,464            48        2,912
+ 27    618,372,423            4,424            1,464            48        2,912
+ 28    645,290,420            4,424            1,464            48        2,912
+ 29    666,823,571            4,424            1,464            48        2,912
+ 30    695,531,308            4,520            1,464            48        3,008
+32.39% (1,464B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->22.65% (1,024B) 0x4EBA233: _IO_file_doallocate (filedoalloc.c:101)
+| ->22.65% (1,024B) 0x4EC88FF: _IO_doallocbuf (genops.c:347)
+|   ->22.65% (1,024B) 0x4EC88FF: _IO_doallocbuf (genops.c:342)
+|     ->22.65% (1,024B) 0x4EC7CCB: _IO_file_overflow@@GLIBC_2.17 (fileops.c:744)
+|     | ->22.65% (1,024B) 0x4EC6E67: _IO_new_file_xsputn (fileops.c:1243)
+|     |   ->22.65% (1,024B) 0x4EC6E67: _IO_file_xsputn@@GLIBC_2.17 (fileops.c:1196)
+|     |     ->22.65% (1,024B) 0x4EBC847: puts (ioputs.c:40)
+|     |       ->22.65% (1,024B) 0x10DB9F: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|     |         
+|     ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+|     
+->09.73% (440B) 0x4AB539F: CRYPTO_malloc (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| ->05.66% (256B) 0x10E9A7: OQS_MEM_aligned_alloc (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | ->05.66% (256B) 0x42FD47: SHA3_shake256_inc_init (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |   ->05.66% (256B) 0x42FB27: SHA3_shake256 (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |     ->05.66% (256B) 0x148907: PQCLEAN_SPHINCSSHAKE128SSIMPLE_CLEAN_thash (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |     | ->05.66% (256B) 0x344947: PQCLEAN_SPHINCSSHAKE128SSIMPLE_CLEAN_wots_gen_leafx1 (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |     | | ->05.66% (256B) 0x34477F: PQCLEAN_SPHINCSSHAKE128SSIMPLE_CLEAN_treehashx1 (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |     | |   ->05.66% (256B) 0x3446E3: PQCLEAN_SPHINCSSHAKE128SSIMPLE_CLEAN_merkle_gen_root (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |     | |     ->05.66% (256B) 0x148387: PQCLEAN_SPHINCSSHAKE128SSIMPLE_CLEAN_crypto_sign_keypair (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |     | |       ->05.66% (256B) 0x10F98B: OQS_SIG_keypair (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |     | |         ->05.66% (256B) 0x10DFAF: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |     | |           
+| |     | ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+| |     | 
+| |     ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+| |     
+| ->01.95% (88B) 0x1481EB: OQS_SIG_sphincs_shake_128s_simple_new (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | ->01.95% (88B) 0x10DDF3: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |   
+| ->01.42% (64B) 0x10DF8F: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | 
+| ->00.71% (32B) in 1+ places, all below ms_print's threshold (01.00%)
+| 
+->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 31    713,471,426            4,440            1,464            48        2,928
+ 32    740,381,616            4,096            1,208            40        2,848
+ 33    767,291,772            4,424            1,464            48        2,912
+ 34    794,201,935            4,520            1,464            48        3,008
+ 35    812,143,294            4,424            1,464            48        2,912
+ 36    830,083,433            4,424            1,464            48        2,912
+ 37    856,993,635            4,096            1,208            40        2,848
+ 38    874,933,766            4,096            1,208            40        2,848
+29.49% (1,208B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->25.00% (1,024B) 0x4EBA233: _IO_file_doallocate (filedoalloc.c:101)
+| ->25.00% (1,024B) 0x4EC88FF: _IO_doallocbuf (genops.c:347)
+|   ->25.00% (1,024B) 0x4EC88FF: _IO_doallocbuf (genops.c:342)
+|     ->25.00% (1,024B) 0x4EC7CCB: _IO_file_overflow@@GLIBC_2.17 (fileops.c:744)
+|     | ->25.00% (1,024B) 0x4EC6E67: _IO_new_file_xsputn (fileops.c:1243)
+|     |   ->25.00% (1,024B) 0x4EC6E67: _IO_file_xsputn@@GLIBC_2.17 (fileops.c:1196)
+|     |     ->25.00% (1,024B) 0x4EBC847: puts (ioputs.c:40)
+|     |       ->25.00% (1,024B) 0x10DB9F: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|     |         
+|     ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+|     
+->04.49% (184B) 0x4AB539F: CRYPTO_malloc (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| ->02.15% (88B) 0x1481EB: OQS_SIG_sphincs_shake_128s_simple_new (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | ->02.15% (88B) 0x10DDF3: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |   
+| ->01.56% (64B) 0x10DF8F: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | 
+| ->00.78% (32B) in 1+ places, all below ms_print's threshold (01.00%)
+| 
+->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 39    910,813,978            4,424            1,464            48        2,912
+ 40    928,754,130            4,360            1,464            48        2,848
+ 41    955,667,609            4,424            1,464            48        2,912
+ 42    991,547,857            4,176            1,208            40        2,928
+ 43  1,009,488,022            4,568            1,464            48        3,056
+ 44  1,027,428,122            4,568            1,464            48        3,056
+ 45  1,045,368,312            4,520            1,464            48        3,008
+ 46  1,072,281,832            4,424            1,464            48        2,912
+ 47  1,090,223,696            4,424            1,464            48        2,912
+ 48  1,108,163,882            4,440            1,464            48        2,928
+ 49  1,126,104,018            4,096            1,208            40        2,848
+ 50  1,138,664,993            4,424            1,464            48        2,912
+ 51  1,151,224,126            4,424            1,464            48        2,912
+33.09% (1,464B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->23.15% (1,024B) 0x4EBA233: _IO_file_doallocate (filedoalloc.c:101)
+| ->23.15% (1,024B) 0x4EC88FF: _IO_doallocbuf (genops.c:347)
+|   ->23.15% (1,024B) 0x4EC88FF: _IO_doallocbuf (genops.c:342)
+|     ->23.15% (1,024B) 0x4EC7CCB: _IO_file_overflow@@GLIBC_2.17 (fileops.c:744)
+|     | ->23.15% (1,024B) 0x4EC6E67: _IO_new_file_xsputn (fileops.c:1243)
+|     |   ->23.15% (1,024B) 0x4EC6E67: _IO_file_xsputn@@GLIBC_2.17 (fileops.c:1196)
+|     |     ->23.15% (1,024B) 0x4EBC847: puts (ioputs.c:40)
+|     |       ->23.15% (1,024B) 0x10DB9F: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|     |         
+|     ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+|     
+->09.95% (440B) 0x4AB539F: CRYPTO_malloc (in /home/cluserp2/pqc-evaluation-tools/lib/openssl_3.5.0/lib/libcrypto.so.3)
+| ->05.79% (256B) 0x10E9A7: OQS_MEM_aligned_alloc (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | ->05.79% (256B) 0x42FD47: SHA3_shake256_inc_init (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |   ->05.79% (256B) 0x42FB27: SHA3_shake256 (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |     ->05.79% (256B) 0x148907: PQCLEAN_SPHINCSSHAKE128SSIMPLE_CLEAN_thash (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |     | ->05.79% (256B) 0x344947: PQCLEAN_SPHINCSSHAKE128SSIMPLE_CLEAN_wots_gen_leafx1 (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |     | | ->05.79% (256B) 0x34477F: PQCLEAN_SPHINCSSHAKE128SSIMPLE_CLEAN_treehashx1 (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |     | |   ->05.79% (256B) 0x3446E3: PQCLEAN_SPHINCSSHAKE128SSIMPLE_CLEAN_merkle_gen_root (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |     | |     ->05.79% (256B) 0x148387: PQCLEAN_SPHINCSSHAKE128SSIMPLE_CLEAN_crypto_sign_keypair (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |     | |       ->05.79% (256B) 0x10F98B: OQS_SIG_keypair (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |     | |         ->05.79% (256B) 0x10DFAF: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |     | |           
+| |     | ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+| |     | 
+| |     ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+| |     
+| ->01.99% (88B) 0x1481EB: OQS_SIG_sphincs_shake_128s_simple_new (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | ->01.99% (88B) 0x10DDF3: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| |   
+| ->01.45% (64B) 0x10DF8F: main (in /home/cluserp2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | 
+| ->00.72% (32B) in 1+ places, all below ms_print's threshold (01.00%)
+| 
+->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+

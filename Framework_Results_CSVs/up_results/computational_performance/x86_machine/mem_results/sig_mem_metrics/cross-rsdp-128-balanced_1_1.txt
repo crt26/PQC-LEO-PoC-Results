@@ -1,0 +1,198 @@
+--------------------------------------------------------------------------------
+Command:            /home/cluser2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem cross-rsdp-128-balanced 1
+Massif arguments:   --stacks=yes --massif-out-file=/home/cluser2/pqc-evaluation-tools/tmp/mem_test_tmp/massif.out
+ms_print arguments: /home/cluser2/pqc-evaluation-tools/tmp/mem_test_tmp/massif.out
+--------------------------------------------------------------------------------
+
+
+    KB
+234.2^      #                                                                 
+     |     :#::::::::::::::::@@:::::::::@:@:::::::@::::::::::::::::@::::::@:::
+     |     :#:::::: ::: :: ::@ :::::: ::@:@:: ::::@: :::::: :: :: :@::::::@:::
+     |     :#:::::: ::: :: ::@ :::::: ::@:@:: ::::@: :::::: :: :: :@::::::@:::
+     |     :#:::::: ::: :: ::@ :::::: ::@:@:: ::::@: :::::: :: :: :@::::::@:::
+     |     :#:::::: ::: :: ::@ :::::: ::@:@:: ::::@: :::::: :: :: :@::::::@:::
+     |     :#:::::: ::: :: ::@ :::::: ::@:@:: ::::@: :::::: :: :: :@::::::@:::
+     |     :#:::::: ::: :: ::@ :::::: ::@:@:: ::::@: :::::: :: :: :@::::::@:::
+     |     :#:::::: ::: :: ::@ :::::: ::@:@:: ::::@: :::::: :: :: :@::::::@:::
+     |     :#:::::: ::: :: ::@ :::::: ::@:@:: ::::@: :::::: :: :: :@::::::@:::
+     |     :#:::::: ::: :: ::@ :::::: ::@:@:: ::::@: :::::: :: :: :@::::::@:::
+     |     :#:::::: ::: :: ::@ :::::: ::@:@:: ::::@: :::::: :: :: :@::::::@:::
+     |     :#:::::: ::: :: ::@ :::::: ::@:@:: ::::@: :::::: :: :: :@::::::@:::
+     |     :#:::::: ::: :: ::@ :::::: ::@:@:: ::::@: :::::: :: :: :@::::::@:::
+     |     :#:::::: ::: :: ::@ :::::: ::@:@:: ::::@: :::::: :: :: :@::::::@:::
+     |     :#:::::: ::: :: ::@ :::::: ::@:@:: ::::@: :::::: :: :: :@::::::@:::
+     |     :#:::::: ::: :: ::@ :::::: ::@:@:: ::::@: :::::: :: :: :@::::::@:::
+     |     :#:::::: ::: :: ::@ :::::: ::@:@:: ::::@: :::::: :: :: :@::::::@:::
+     |     :#:::::: ::: :: ::@ :::::: ::@:@:: ::::@: :::::: :: :: :@::::::@:::
+     |     :#:::::: ::: :: ::@ :::::: ::@:@:: ::::@: :::::: :: :: :@::::::@:::
+   0 +----------------------------------------------------------------------->Mi
+     0                                                                   7.424
+
+Number of snapshots: 67
+ Detailed snapshots: [4 (peak), 19, 28, 30, 37, 51, 61]
+
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+  0              0                0                0             0            0
+  1        121,819            1,248                0             0        1,248
+  2        443,742            1,256                0             0        1,256
+  3        599,913          235,056           14,729            79      220,248
+  4        703,781          239,840           19,041            95      220,704
+07.94% (19,041B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->05.61% (13,449B) 0x4A8B4A0: CRYPTO_malloc (in /home/cluser2/pqc-evaluation-tools/lib/openssl_3.5.0/lib64/libcrypto.so.3)
+| ->05.48% (13,152B) 0x10CAC0: main (in /home/cluser2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | 
+| ->00.12% (297B) in 1+ places, all below ms_print's threshold (01.00%)
+| 
+->02.13% (5,120B) 0x4ED18CB: _IO_file_doallocate (filedoalloc.c:101)
+| ->02.13% (5,120B) 0x4EDF09F: _IO_doallocbuf (genops.c:347)
+|   ->02.13% (5,120B) 0x4EDF09F: _IO_doallocbuf (genops.c:342)
+|     ->01.71% (4,096B) 0x4EDD35B: _IO_file_xsgetn (fileops.c:1287)
+|     | ->01.71% (4,096B) 0x4ED2714: fread (iofread.c:38)
+|     |   ->01.71% (4,096B) 0x10D4A7: OQS_randombytes_system (in /home/cluser2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|     |   | ->01.71% (4,096B) 0x56B0E3: PQCLEAN_CROSSRSDP128BALANCED_AVX2_CROSS_sign (in /home/cluser2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|     |   | | ->01.71% (4,096B) 0x1D1DD7: PQCLEAN_CROSSRSDP128BALANCED_AVX2_crypto_sign_signature (in /home/cluser2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|     |   | |   ->01.71% (4,096B) 0x10E4FD: OQS_SIG_sign (in /home/cluser2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|     |   | |     ->01.71% (4,096B) 0x10CB5E: main (in /home/cluser2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+|     |   | |       
+|     |   | ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+|     |   | 
+|     |   ->00.00% (0B) in 1+ places, all below ms_print's threshold (01.00%)
+|     |   
+|     ->00.43% (1,024B) in 1+ places, all below ms_print's threshold (01.00%)
+|     
+->00.20% (472B) in 1+ places, all below ms_print's threshold (01.00%)
+
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+  5        775,237          236,232           15,337            79      220,816
+  6        901,039          236,200           15,337            79      220,784
+  7      1,005,027          236,232           15,337            79      220,816
+  8      1,141,172          235,008           14,729            79      220,200
+  9      1,289,404          235,736           15,337            79      220,320
+ 10      1,370,380          235,736           15,337            79      220,320
+ 11      1,522,007          235,008           14,729            79      220,200
+ 12      1,627,673          235,008           14,729            79      220,200
+ 13      1,725,691          235,008           14,729            79      220,200
+ 14      1,823,553          235,008           14,729            79      220,200
+ 15      1,985,802          235,008           14,729            79      220,200
+ 16      2,114,121          235,008           14,729            79      220,200
+ 17      2,276,222          235,008           14,729            79      220,200
+ 18      2,391,169          235,008           14,729            79      220,200
+ 19      2,553,012          235,008           14,729            79      220,200
+06.27% (14,729B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->05.83% (13,705B) 0x4A8B4A0: CRYPTO_malloc (in /home/cluser2/pqc-evaluation-tools/lib/openssl_3.5.0/lib64/libcrypto.so.3)
+| ->05.60% (13,152B) 0x10CAC0: main (in /home/cluser2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | 
+| ->00.24% (553B) in 1+ places, all below ms_print's threshold (01.00%)
+| 
+->00.44% (1,024B) in 1+ places, all below ms_print's threshold (01.00%)
+
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 20      2,715,140          235,008           14,729            79      220,200
+ 21      2,877,783          235,008           14,729            79      220,200
+ 22      2,998,713          235,736           15,337            79      220,320
+ 23      3,080,055          235,736           15,337            79      220,320
+ 24      3,202,461          235,008           14,729            79      220,200
+ 25      3,323,379          235,736           15,337            79      220,320
+ 26      3,485,601          235,736           15,337            79      220,320
+ 27      3,647,596          235,736           15,337            79      220,320
+ 28      3,770,010          235,008           14,729            79      220,200
+06.27% (14,729B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->05.83% (13,705B) 0x4A8B4A0: CRYPTO_malloc (in /home/cluser2/pqc-evaluation-tools/lib/openssl_3.5.0/lib64/libcrypto.so.3)
+| ->05.60% (13,152B) 0x10CAC0: main (in /home/cluser2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | 
+| ->00.24% (553B) in 1+ places, all below ms_print's threshold (01.00%)
+| 
+->00.44% (1,024B) in 1+ places, all below ms_print's threshold (01.00%)
+
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 29      3,851,308          235,008           14,729            79      220,200
+ 30      3,972,084          235,736           15,337            79      220,320
+06.51% (15,337B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->06.07% (14,313B) 0x4A8B4A0: CRYPTO_malloc (in /home/cluser2/pqc-evaluation-tools/lib/openssl_3.5.0/lib64/libcrypto.so.3)
+| ->05.58% (13,152B) 0x10CAC0: main (in /home/cluser2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | 
+| ->00.49% (1,161B) in 1+ places, all below ms_print's threshold (01.00%)
+| 
+->00.43% (1,024B) in 1+ places, all below ms_print's threshold (01.00%)
+
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 31      4,053,223          235,736           15,337            79      220,320
+ 32      4,215,289          235,736           15,337            79      220,320
+ 33      4,337,698          235,008           14,729            79      220,200
+ 34      4,465,984          235,008           14,729            79      220,200
+ 35      4,637,217          234,752           14,473            71      220,208
+ 36      4,722,007          235,056           14,729            79      220,248
+ 37      4,850,035          234,752           14,473            71      220,208
+06.17% (14,473B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->05.73% (13,449B) 0x4A8B4A0: CRYPTO_malloc (in /home/cluser2/pqc-evaluation-tools/lib/openssl_3.5.0/lib64/libcrypto.so.3)
+| ->05.60% (13,152B) 0x10CAC0: main (in /home/cluser2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | 
+| ->00.13% (297B) in 1+ places, all below ms_print's threshold (01.00%)
+| 
+->00.44% (1,024B) in 1+ places, all below ms_print's threshold (01.00%)
+
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 38      4,938,565          235,736           15,337            79      220,320
+ 39      5,110,779          235,056           14,729            79      220,248
+ 40      5,238,626          234,752           14,473            71      220,208
+ 41      5,323,844          235,056           14,729            79      220,248
+ 42      5,451,958          235,056           14,729            79      220,248
+ 43      5,580,020          234,752           14,473            71      220,208
+ 44      5,668,414          235,736           15,337            79      220,320
+ 45      5,840,589          235,056           14,729            79      220,248
+ 46      6,010,282          235,056           14,729            79      220,248
+ 47      6,182,146          235,056           14,729            79      220,248
+ 48      6,310,256          234,752           14,473            71      220,208
+ 49      6,491,724          236,008           15,337            79      220,592
+ 50      6,564,486          236,008           15,337            79      220,592
+ 51      6,637,229          236,008           15,337            79      220,592
+06.50% (15,337B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->06.06% (14,313B) 0x4A8B4A0: CRYPTO_malloc (in /home/cluser2/pqc-evaluation-tools/lib/openssl_3.5.0/lib64/libcrypto.so.3)
+| ->05.57% (13,152B) 0x10CAC0: main (in /home/cluser2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | 
+| ->00.49% (1,161B) in 1+ places, all below ms_print's threshold (01.00%)
+| 
+->00.43% (1,024B) in 1+ places, all below ms_print's threshold (01.00%)
+
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 52      6,710,010          236,008           15,337            79      220,592
+ 53      6,783,947          235,056           14,729            79      220,248
+ 54      6,857,033          235,056           14,729            79      220,248
+ 55      6,975,235          234,744           14,473            71      220,200
+ 56      7,047,432          234,736           14,473            71      220,192
+ 57      7,119,672          234,736           14,473            71      220,192
+ 58      7,191,912          234,736           14,473            71      220,192
+ 59      7,265,815          235,056           14,729            79      220,248
+ 60      7,338,901          235,056           14,729            79      220,248
+ 61      7,411,987          235,056           14,729            79      220,248
+06.27% (14,729B) (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+->05.83% (13,705B) 0x4A8B4A0: CRYPTO_malloc (in /home/cluser2/pqc-evaluation-tools/lib/openssl_3.5.0/lib64/libcrypto.so.3)
+| ->05.60% (13,152B) 0x10CAC0: main (in /home/cluser2/pqc-evaluation-tools/lib/liboqs/build/tests/test_sig_mem)
+| | 
+| ->00.24% (553B) in 1+ places, all below ms_print's threshold (01.00%)
+| 
+->00.44% (1,024B) in 1+ places, all below ms_print's threshold (01.00%)
+
+--------------------------------------------------------------------------------
+  n        time(i)         total(B)   useful-heap(B) extra-heap(B)    stacks(B)
+--------------------------------------------------------------------------------
+ 62      7,485,073          235,056           14,729            79      220,248
+ 63      7,558,159          235,056           14,729            79      220,248
+ 64      7,631,245          235,056           14,729            79      220,248
+ 65      7,713,627          234,792           14,473            71      220,248
+ 66      7,785,105          234,744           14,473            71      220,200
