@@ -3,7 +3,7 @@
 ## Repository Overview <!-- omit from toc -->
 This repository contains the complete performance results gathered during a Proof of Concept (PoC) demonstration for the [PQC-LEO](https://github.com/crt26/PQC-LEO) framework. This PoC was included in the following publication which formally introduces the PQC-LEO evaluation framework:
 
-[*Awaiting paper DOI Link*]()
+[PQC-LEO: An Evaluation Framework for Post-Quantum Cryptographic Algorithms](https://doi.org/10.1109/TPS-ISA67132.2025.00033)
 
 The repository contains the following data:
 
@@ -14,6 +14,19 @@ The repository contains the following data:
 | Top_Performer_Tables   | Copies of the Top performer tables displayed in the paper as part of the PoC.                             |
 
 This repository serves as a point of reference for the experimentation performed in the paper, containing the full set of results and processed data used in its evaluation. The following sections of this README provide an overview of the evaluation environment and testing methodology described in the paper, a summary of the repository’s directory structure, and links to additional documentation and related resources.
+
+### Notice of Correction
+A bug present in PQC-LEO version 0.4.0 within the result parsing scripts affected the accuracy of the averaged session ID reuse results in classical TLS handshake testing. Additionally, parsed MLDSA TLS handshake results for the x86 machine have been restored, as they were unintentionally omitted from the original PoC repository upload.
+
+These issues **do not affect the results presented in the paper**, as only session ID first-use handshake results were included in the PoC top-performer tables, and the MLDSA results used in the paper’s calculations were correct.
+
+For the sake of accuracy and reproducibility, the results contained in this repository have been **updated with the corrected averaged values**.
+
+The parsing issue will be fully resolved in a **hotfix** to PQC-LEO (version 0.4.2).
+
+For additional details, please refer to the following document:
+
+[NOTICE of Correction](./NOTICE.md)
 
 ## Proof of Concept
 The Proof of Concept (PoC) evaluation demonstrated the capabilities of the PQC-LEO framework across multiple testing categories, capturing performance metrics for all supported algorithm types:
